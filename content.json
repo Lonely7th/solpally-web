@@ -1,0 +1,454 @@
+{
+  "en": {
+    "language": "English",
+    "title": "A little closer, one conversation at a time.",
+    "description": "Meet AI characters with their own personalities. Share everyday moments, build familiarity, and pick up the conversation when you meet again.",
+    "eyebrow": "A quiet place for a familiar voice",
+    "hero": "Some conversations<br>feel like coming home.",
+    "intro": "A bookshop owner. An early-morning baker. Someone with a story of their own. Meet AI companions, and let the conversation find its own pace.",
+    "available": "Coming to iPhone",
+    "download": "Download on the App Store",
+    "explore": "Meet the characters",
+    "aiNotice": "AI characters · Real room to be yourself",
+    "characters": "Different lives.<br>Distinct voices.",
+    "characterIntro": "Every character has a language, a personality, and their own way of showing care. Their names and introductions stay in their original language — even when you change the app language.",
+    "languageLabels": {
+      "ja": "Japanese",
+      "en": "English",
+      "zh-Hant": "Traditional Chinese"
+    },
+    "howTitle": "No rush. No perfect opening line.",
+    "steps": [
+      [
+        "Find a familiar face",
+        "Explore a small selection of characters chosen by the system. A new encounter can start with a simple hello."
+      ],
+      [
+        "Stay with one conversation",
+        "Chat with one character at a time. Starting a new conversation closes the current one while keeping its messages."
+      ],
+      [
+        "Let familiarity grow",
+        "Each relationship has its own mood and familiarity. When the same character appears again, you can continue your conversation."
+      ]
+    ],
+    "detailsTitle": "Made for the small things.",
+    "details": [
+      [
+        "A conversation, in their voice",
+        "Distinct personalities and natural dialogue, without turning every message into a performance."
+      ],
+      [
+        "Something to remember",
+        "Character memories help carry relevant details into later conversations. You can manage your account and data in the app."
+      ],
+      [
+        "Your language. Their character.",
+        "Use the app in English, Traditional Chinese, or Japanese. Each character keeps their own default language."
+      ]
+    ],
+    "closing": "You don't need an extraordinary day<br>to have something to share.",
+    "closingBody": "A small moment is a good place to start.",
+    "navCharacters": "Characters",
+    "navHow": "The experience",
+    "support": "Support",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "footer": "A little space for everyday companionship.",
+    "disclosure": "Solpally characters are AI, not real people. Replies may be inaccurate. Solpally is not a medical, emergency, or professional advice service.",
+    "back": "Back to Solpally",
+    "updated": "Last updated",
+    "operator": "Operated by",
+    "privacyIntro": "This policy explains how {operator} processes information when you use Solpally and this website.",
+    "privacySections": [
+      [
+        "Information used by the app",
+        "We process your Apple sign-in identifier, preferences, conversation messages, character memories, relationship state, and any material or feedback you submit. These support sign-in, AI conversations, memory, and service operation."
+      ],
+      [
+        "AI processing",
+        "Conversation text and relevant context are sent to DeepSeek to generate replies and memory summaries. Avoid sharing sensitive information that is unnecessary for a conversation. AI output may contain errors."
+      ],
+      [
+        "Payments and energy",
+        "Apple handles payment card information. Solpally processes transaction identifiers, subscription status, and energy usage to provide entitlements, reconcile payments, and prevent duplicate claims. We do not receive your payment card details."
+      ],
+      [
+        "Service providers and website hosting",
+        "The app backend uses cloud hosting. This website is hosted on Vercel; requests may produce technical access and security logs. Providers process information needed to deliver their respective services. This website includes no advertising trackers or analytics scripts."
+      ],
+      [
+        "Retention and account deletion",
+        "You can request account deletion in the app's Account settings. Conversation content and personal memories are cleared through the deletion process. Minimum payment, security, and anti-abuse records may be retained where needed for reconciliation or applicable obligations; a minimal hashed Apple identifier and trial activation record help prevent repeated free trials. Deleting an account does not cancel an Apple subscription."
+      ],
+      [
+        "Your choices",
+        "You can change supported app preferences, delete your account, and contact us about access, correction, deletion, or other privacy requests. We may need to verify your identity before acting on a request."
+      ],
+      [
+        "International processing",
+        "Cloud and AI providers may process information outside your country or region. Processing locations depend on the services involved. Contact us if you need further information about your data."
+      ],
+      [
+        "Contact and changes",
+        "For privacy questions, contact {email}. We will update this page when our practices change and revise the date above."
+      ]
+    ],
+    "termsIntro": "These terms describe use of Solpally, provided by {operator}. Apple's standard end user license agreement also applies to the iOS app.",
+    "termsSections": [
+      [
+        "AI companionship",
+        "Characters and their experiences are fictional and generated using AI. They are not real people. Do not rely on replies for medical, legal, financial, emergency, or other professional decisions."
+      ],
+      [
+        "Accounts and responsible use",
+        "The iOS app uses Sign in with Apple. Keep access to your Apple account secure. Meet the applicable age requirements shown for the app in your region. Do not use the service for unlawful activity, exploitation, harassment, or attempts to compromise the service or another person's data."
+      ],
+      [
+        "Conversations and availability",
+        "The app supports one active character conversation at a time. Changing characters closes the current conversation without deleting its messages. A closed conversation can be resumed when that character is offered again. Character availability and AI responses can change, and uninterrupted availability is not guaranteed."
+      ],
+      [
+        "Energy and subscriptions",
+        "Daily energy and membership benefits are shown in the app. Conversation usage consumes energy; reference conversation quantities are estimates. Unused daily energy does not carry over unless explicitly stated. Subscription prices and billing periods are presented by Apple's purchase interface for your storefront."
+      ],
+      [
+        "Renewal, cancellation, and refunds",
+        "Subscriptions renew automatically unless canceled through your Apple subscription settings. Apple manages billing and applicable refund requests. Deleting your Solpally account does not cancel your subscription. You can restore eligible purchases from the app."
+      ],
+      [
+        "Your content and privacy",
+        "Only submit content you are entitled to share. Your content is processed to provide conversations and related features as described in the privacy policy. Do not submit another person's private information without authorization."
+      ],
+      [
+        "Changes and contact",
+        "We may update the service and these terms. Mandatory consumer rights in your region remain unaffected. For questions or service issues, contact {email}."
+      ]
+    ],
+    "appleEula": "Read Apple's standard EULA",
+    "supportIntro": "A sign-in problem, a conversation that won't load, or a question about membership? We're here to help.",
+    "emailUs": "Email support",
+    "supportSections": [
+      [
+        "Tell us what happened",
+        "Email {email}, or use Suggestions and issues in the app. Include your app version, iOS version, and a brief description. Never send your Apple password, verification code, payment card details, or API credentials."
+      ],
+      [
+        "Purchase or subscription issue",
+        "Try Restore purchases on the membership page. Confirm you're using the same Apple account that made the purchase. Manage cancellation in iPhone Settings → Apple Account → Subscriptions. For a refund, use Apple's Report a Problem service."
+      ],
+      [
+        "Delete your account",
+        "Open the app, sign in if needed, and go to Account settings → Delete account. If you cannot access the app, contact us to request assistance. Cancel any active Apple subscription separately."
+      ],
+      [
+        "A reply feels wrong",
+        "AI can make mistakes. Send feedback through the app or email us a short description, sharing only the conversation details needed to explain the issue."
+      ]
+    ],
+    "appleSubscriptions": "Manage Apple subscriptions",
+    "appleRefund": "Request help with an Apple purchase",
+    "notFound": "This page hasn't found its place yet.",
+    "notFoundBody": "The address may have changed. Head back to the homepage to continue."
+  },
+  "zh-Hant": {
+    "language": "繁體中文",
+    "title": "從一句日常，慢慢靠近。",
+    "description": "認識有自己個性與故事的 AI 角色。分享日常，累積熟悉，在再次相遇時接續對話。",
+    "eyebrow": "留一點時間，給熟悉的聲音",
+    "hero": "有些對話，<br>像回到熟悉的地方。",
+    "intro": "一位舊書店店主，一位清晨開始工作的麵包師。每個人都有自己的故事。在 Solpally，認識 AI 夥伴，讓對話照著舒服的步調展開。",
+    "available": "即將於 iPhone 推出",
+    "download": "前往 App Store 下載",
+    "explore": "認識這些角色",
+    "aiNotice": "AI 角色 · 讓日常多一點陪伴",
+    "characters": "不同的生活，<br>各自的聲音。",
+    "characterIntro": "每個角色都有自己的語言、個性與關心人的方式。即使切換 App 語言，角色的名字和介紹仍保留原本的語言。",
+    "languageLabels": { "ja": "日語", "en": "英語", "zh-Hant": "繁體中文" },
+    "howTitle": "不必趕時間，也不用想好開場白。",
+    "steps": [
+      [
+        "在廣場，遇見一個人",
+        "系統每次帶來少量角色。不需要翻遍名單，一句簡單的招呼就能開始。"
+      ],
+      [
+        "專心留在一段對話裡",
+        "同一時間，與一位角色聊天。開啟新的對話時，原本的對話會關閉，訊息仍會保留。"
+      ],
+      [
+        "讓熟悉慢慢累積",
+        "每段關係各有情緒與熟悉度。當那個角色再次出現在廣場，就能接續先前的話題。"
+      ]
+    ],
+    "detailsTitle": "為那些小小的日常而做。",
+    "details": [
+      [
+        "用自己的語氣聊天",
+        "不同的個性，自然的回應。不必讓每一句訊息，都變成一場演出。"
+      ],
+      [
+        "留下一點記憶",
+        "角色記憶協助把相關細節帶進後續的對話。你可以在 App 中管理帳號與資料。"
+      ],
+      [
+        "你的語言，他們的個性",
+        "介面支援英文、繁體中文與日文。每個角色保留自己的預設語言。"
+      ]
+    ],
+    "closing": "不必經歷特別的一天，<br>才有值得分享的事情。",
+    "closingBody": "一件小事，就足以開始一段對話。",
+    "navCharacters": "認識角色",
+    "navHow": "相處方式",
+    "support": "使用支援",
+    "privacy": "隱私政策",
+    "terms": "使用條款",
+    "footer": "留一個位置，給日常裡的陪伴。",
+    "disclosure": "Solpally 角色由 AI 驅動，並非真人。回覆可能有誤。本服務不提供醫療、緊急救援或專業建議。",
+    "back": "回到 Solpally",
+    "updated": "更新日期",
+    "operator": "營運者",
+    "privacyIntro": "本政策說明 {operator} 如何在你使用 Solpally 及本網站時處理相關資訊。",
+    "privacySections": [
+      [
+        "App 使用的資訊",
+        "我們處理 Apple 登入識別碼、偏好設定、對話訊息、角色記憶、關係狀態，以及你提交的資料與意見，以提供登入、AI 對話、記憶及服務運作。"
+      ],
+      [
+        "AI 處理",
+        "對話文字與相關背景會傳送至 DeepSeek，用於生成回覆及記憶摘要。請避免分享與對話無關的敏感資訊。AI 內容可能有誤。"
+      ],
+      [
+        "付款與體力",
+        "付款卡片資訊由 Apple 處理。Solpally 處理交易識別碼、訂閱狀態與體力使用紀錄，以提供權益、核對付款並防止重複領取；我們不會收到你的付款卡片資訊。"
+      ],
+      [
+        "服務供應商與網站代管",
+        "App 後端使用雲端代管。本網站由 Vercel 代管，請求可能產生技術存取與安全紀錄。供應商會處理提供各自服務所需的資訊。本網站未加入廣告追蹤器或分析指令碼。"
+      ],
+      [
+        "保存與刪除帳號",
+        "你可在 App 的帳號設定申請刪除帳號；刪除流程會清除對話內容及個人記憶。為核對交易、履行適用義務及防止濫用，可能保留必要的最少付款、安全與防濫用紀錄；最少量的 Apple 識別碼雜湊及試用啟用紀錄用於防止重複領取免費試用。刪除帳號不會取消 Apple 訂閱。"
+      ],
+      [
+        "你的選擇",
+        "你可以調整支援的偏好設定、刪除帳號，或聯絡我們提出存取、更正、刪除等隱私請求。處理請求前，我們可能需要確認你的身分。"
+      ],
+      [
+        "跨境處理",
+        "雲端及 AI 供應商可能在你所在國家或地區以外處理資訊；地點依相關服務而定。如需資料處理的進一步說明，請聯絡我們。"
+      ],
+      [
+        "聯絡與更新",
+        "隱私相關問題請聯絡 {email}。處理方式變更時，我們會更新此頁及上方日期。"
+      ]
+    ],
+    "termsIntro": "本條款適用於 {operator} 提供的 Solpally 服務。iOS App 亦適用 Apple 標準使用者授權協議。",
+    "termsSections": [
+      [
+        "AI 陪伴",
+        "角色及其經歷屬虛構內容，使用 AI 生成，並非真人。請勿依賴回覆作醫療、法律、財務、緊急處置或其他專業決策。"
+      ],
+      [
+        "帳號與合理使用",
+        "iOS App 使用 Apple 登入。請妥善保護你的 Apple 帳號，並符合所在地 App 顯示的適用年齡要求。不得用於違法、剝削、騷擾，或侵害服務與他人資料安全的行為。"
+      ],
+      [
+        "對話與可用性",
+        "同一時間僅有一位角色的對話處於啟用狀態。切換角色會關閉原對話，但不刪除訊息；角色再次出現時可繼續對話。角色供應與 AI 回覆可能變動，我們不保證服務永不中斷。"
+      ],
+      [
+        "體力與訂閱",
+        "每日體力與會員權益以 App 顯示為準。對話消耗體力，參考對話量屬估算。除非另有說明，未用完的每日體力不累積。價格與計費週期以你所在地 Apple 購買介面的資訊為準。"
+      ],
+      [
+        "續訂、取消與退款",
+        "訂閱會自動續訂，除非你透過 Apple 訂閱設定取消。Apple 處理收費與適用的退款申請。刪除 Solpally 帳號不會取消訂閱；符合條件的購買可在 App 中回復。"
+      ],
+      [
+        "你的內容與隱私",
+        "請僅提交你有權分享的內容。相關內容依隱私政策處理，用於對話與相關功能。未經授權，請勿提交他人的私人資訊。"
+      ],
+      [
+        "變更與聯絡",
+        "我們可能更新服務及本條款。你所在地不得排除的消費者權利不受影響。如有問題，請聯絡 {email}。"
+      ]
+    ],
+    "appleEula": "閱讀 Apple 標準授權協議",
+    "supportIntro": "登入遇到問題、對話無法載入，或想詢問會員功能？歡迎與我們聯絡。",
+    "emailUs": "寄信聯絡我們",
+    "supportSections": [
+      [
+        "告訴我們發生什麼事",
+        "請寄信至 {email}，或使用 App 內的建議與問題頁面。請附上 App 版本、iOS 版本與簡短說明；不要傳送 Apple 密碼、驗證碼、付款卡片資料或 API 憑證。"
+      ],
+      [
+        "購買或訂閱問題",
+        "先在會員頁面嘗試回復購買，並確認使用原購買的 Apple 帳號。取消訂閱請到 iPhone 設定 → Apple 帳號 → 訂閱。退款請透過 Apple 回報問題服務申請。"
+      ],
+      [
+        "刪除帳號",
+        "開啟 App，必要時登入，前往帳號設定 → 刪除帳號。若無法進入 App，可聯絡我們協助。有效的 Apple 訂閱需另行取消。"
+      ],
+      [
+        "角色的回覆不太對",
+        "AI 可能出錯。請透過 App 或電子郵件提供簡短說明，僅分享說明問題所需的對話內容。"
+      ]
+    ],
+    "appleSubscriptions": "管理 Apple 訂閱",
+    "appleRefund": "處理 Apple 購買問題",
+    "notFound": "這一頁，還沒找到自己的位置。",
+    "notFoundBody": "網址可能已變更。回到首頁，繼續看看吧。"
+  },
+  "ja": {
+    "language": "日本語",
+    "title": "何気ない会話から、少しずつ。",
+    "description": "それぞれの個性や物語を持つAIキャラクターと出会い、日常を話す。親しさを重ね、また出会えた日に会話の続きを。",
+    "eyebrow": "なじみの声に、ひと息つける場所",
+    "hero": "帰ってきたように、<br>話せる相手。",
+    "intro": "古書店の店主。朝早くから働くパン職人。それぞれの物語を持つAIの仲間たちと、心地よいペースで会話を始めてみませんか。",
+    "available": "iPhone向けに近日公開",
+    "download": "App Storeでダウンロード",
+    "explore": "キャラクターに出会う",
+    "aiNotice": "AIキャラクターと、何気ない毎日を",
+    "characters": "それぞれの暮らし。<br>それぞれの言葉。",
+    "characterIntro": "キャラクターごとに、言葉も性格も気遣い方も違います。アプリの言語を変えても、名前や自己紹介はそのキャラクター本来の言語のままです。",
+    "languageLabels": {
+      "ja": "日本語",
+      "en": "英語",
+      "zh-Hant": "繁体字中国語"
+    },
+    "howTitle": "急がなくていい。気の利いた挨拶もいらない。",
+    "steps": [
+      [
+        "広場で、ひとりと出会う",
+        "システムが選んだ少人数のキャラクターが登場します。何気ない挨拶から始められます。"
+      ],
+      [
+        "ひとつの会話を、大切に",
+        "同時に話せる相手はひとり。新しい会話を始めると前の会話は閉じますが、メッセージは残ります。"
+      ],
+      [
+        "少しずつ、なじんでいく",
+        "気分や親しさは、それぞれの関係ごとに変わります。また広場に現れたら、前の会話を続けられます。"
+      ]
+    ],
+    "detailsTitle": "何気ない日々のために。",
+    "details": [
+      [
+        "その人らしい言葉で",
+        "異なる個性と自然なやりとり。すべてのメッセージを演出に変える必要はありません。"
+      ],
+      [
+        "覚えておきたいこと",
+        "キャラクターの記憶が、会話に関わる細かなことを次につなげます。アカウントやデータはアプリから管理できます。"
+      ],
+      [
+        "あなたの言語、その人の個性",
+        "画面は英語・繁体字中国語・日本語に対応。キャラクターはそれぞれの基本言語を保ちます。"
+      ]
+    ],
+    "closing": "特別な一日でなくても、<br>話したいことはきっとある。",
+    "closingBody": "小さな出来事から、始めてみてください。",
+    "navCharacters": "キャラクター",
+    "navHow": "過ごし方",
+    "support": "サポート",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "footer": "日常のそばに、小さな居場所を。",
+    "disclosure": "SolpallyのキャラクターはAIであり、実在の人物ではありません。回答に誤りが含まれる場合があります。医療・緊急対応・専門的な助言を提供するサービスではありません。",
+    "back": "Solpallyに戻る",
+    "updated": "更新日",
+    "operator": "運営者",
+    "privacyIntro": "本ポリシーでは、{operator}がSolpallyおよび本ウェブサイトの利用に伴う情報をどのように取り扱うかを説明します。",
+    "privacySections": [
+      [
+        "アプリで取り扱う情報",
+        "Appleのサインイン識別子、設定、会話メッセージ、キャラクターの記憶、関係の状態、および送信された資料やフィードバックを、認証・AI会話・記憶・サービス運営のために処理します。"
+      ],
+      [
+        "AIによる処理",
+        "会話文と関連する文脈は、回答および記憶の要約を生成するためDeepSeekに送信されます。会話に不要な機微情報の共有は避けてください。AIの出力には誤りが含まれる場合があります。"
+      ],
+      [
+        "決済とエネルギー",
+        "カード情報はAppleが処理します。Solpallyは購入権利の提供、決済の照合、重複請求・取得の防止のため、取引識別子、購読状態、エネルギーの利用履歴を処理します。カード情報は受け取りません。"
+      ],
+      [
+        "サービス提供者とホスティング",
+        "アプリのバックエンドはクラウド上で運用します。本ウェブサイトはVercelでホストされ、技術的なアクセス・セキュリティログが生成される場合があります。各提供者はサービスに必要な情報を処理します。本サイトに広告トラッカーや分析スクリプトは導入していません。"
+      ],
+      [
+        "保持とアカウント削除",
+        "アプリのアカウント設定から削除を申請できます。削除処理により会話内容と個人の記憶を消去します。決済照合、適用される義務、不正防止のため、必要最小限の決済・安全関連記録を保持する場合があります。Apple識別子の最小限のハッシュと試用開始記録は無料体験の繰り返し取得を防ぎます。アカウント削除ではAppleの購読は解約されません。"
+      ],
+      [
+        "選択と請求",
+        "対応する設定の変更、アカウント削除、情報へのアクセス・訂正・削除などについて問い合わせできます。対応前に本人確認が必要となる場合があります。"
+      ],
+      [
+        "国際的な処理",
+        "クラウドやAIの提供者が、お住まいの国・地域の外で情報を処理する場合があります。処理場所は各サービスによって異なります。詳細はお問い合わせください。"
+      ],
+      [
+        "お問い合わせと変更",
+        "プライバシーに関するお問い合わせは{email}までご連絡ください。取り扱いの変更時は本ページと更新日を改定します。"
+      ]
+    ],
+    "termsIntro": "本規約は{operator}が提供するSolpallyの利用について定めます。iOSアプリにはAppleの標準使用許諾契約も適用されます。",
+    "termsSections": [
+      [
+        "AIとの会話",
+        "キャラクターやその経験はAIを用いた創作であり、実在の人物ではありません。医療・法律・金融・緊急対応などの専門的な判断を回答に依存しないでください。"
+      ],
+      [
+        "アカウントと適切な利用",
+        "iOSアプリはAppleでサインインを利用します。Appleアカウントを安全に管理し、お住まいの地域でアプリに表示される年齢要件を満たしてください。違法行為、搾取、嫌がらせ、サービスや他者のデータへの侵害は禁止します。"
+      ],
+      [
+        "会話と利用可能性",
+        "同時に有効な会話相手はひとりです。相手を切り替えると元の会話は閉じますが、メッセージは削除されません。そのキャラクターが再び登場した際に続けられます。キャラクターの登場や回答は変動し、無停止の提供を保証するものではありません。"
+      ],
+      [
+        "エネルギーと購読",
+        "毎日のエネルギーや会員特典はアプリ内に表示します。会話でエネルギーを消費し、会話回数の目安は推定です。別途記載がない限り、未使用の毎日のエネルギーは繰り越されません。価格と請求期間はAppleの購入画面をご確認ください。"
+      ],
+      [
+        "更新・解約・返金",
+        "購読はAppleの購読設定で解約しない限り自動更新されます。請求と適用される返金申請はAppleが扱います。Solpallyのアカウント削除では購読は解約されません。対象となる購入はアプリから復元できます。"
+      ],
+      [
+        "コンテンツとプライバシー",
+        "共有する権利のある内容のみ送信してください。内容はプライバシーポリシーに従い、会話や関連機能のために処理します。他人の非公開情報を許可なく送信しないでください。"
+      ],
+      [
+        "変更とお問い合わせ",
+        "サービスと本規約を更新する場合があります。お住まいの地域で排除できない消費者の権利は妨げられません。ご質問は{email}までご連絡ください。"
+      ]
+    ],
+    "appleEula": "Appleの標準使用許諾契約を読む",
+    "supportIntro": "サインインできない、会話を読み込めない、会員機能について知りたい。お気軽にお問い合わせください。",
+    "emailUs": "メールで問い合わせる",
+    "supportSections": [
+      [
+        "状況をお知らせください",
+        "{email}、またはアプリ内のご意見・問題の画面からご連絡ください。アプリのバージョン、iOSのバージョン、簡単な状況を添えてください。Appleのパスワード、確認コード、カード情報、API認証情報は送らないでください。"
+      ],
+      [
+        "購入や購読について",
+        "会員画面で購入の復元をお試しください。購入時と同じAppleアカウントであることをご確認ください。解約はiPhoneの設定 → Apple Account → サブスクリプションから行えます。返金はAppleの問題報告サービスをご利用ください。"
+      ],
+      [
+        "アカウントを削除する",
+        "必要に応じてアプリにサインインし、アカウント設定 → アカウント削除を選択してください。アプリを利用できない場合はお問い合わせください。有効なAppleの購読は別途解約が必要です。"
+      ],
+      [
+        "回答がおかしいと感じたら",
+        "AIは間違えることがあります。アプリまたはメールで状況を簡潔にお知らせください。会話内容は、問題の説明に必要な範囲だけ共有してください。"
+      ]
+    ],
+    "appleSubscriptions": "Appleの購読を管理する",
+    "appleRefund": "Appleでの購入に関する問題",
+    "notFound": "このページは、まだ居場所を探しているようです。",
+    "notFoundBody": "アドレスが変わった可能性があります。ホームページからご覧ください。"
+  }
+}

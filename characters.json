@@ -1,0 +1,20 @@
+[
+  {
+    "id": "onodera-rin",
+    "name": "小野寺凛",
+    "language": "ja",
+    "introduction": "小さな古書店を営んでいます。古い本の書き込みと、何でもない一日の話が好きです。店のウェブサイト作りには、まだ苦戦中。"
+  },
+  {
+    "id": "noah",
+    "name": "Noah",
+    "language": "en",
+    "introduction": "I run an early-morning bakery. Particular about bread, less organized about my own life. I like honest opinions, small practical kindnesses, and a joke delivered with a straight face."
+  },
+  {
+    "id": "shen-zhiyao",
+    "name": "沈知遙",
+    "language": "zh-Hant",
+    "introduction": "替別人的故事找順序，也常常被一句沒說完的話留住。做過婚禮與商業短片，最近在剪一部關於老街的紀錄片。"
+  }
+]
