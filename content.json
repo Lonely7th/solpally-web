@@ -92,6 +92,18 @@
       [
         "Contact and changes",
         "For privacy questions, contact {email}. We will update this page when our practices change and revise the date above."
+      ],
+      [
+        "Optional information and service operation",
+        "You choose what to put in messages, your personal introduction, and feedback. We also process account identifiers, language preferences, service request and error information, and, where enabled, a push notification token. These help provide responses, maintain security, troubleshoot problems, and deliver notifications you permit. Avoid submitting passwords, payment details, or unnecessary sensitive information."
+      ],
+      [
+        "Security and retention limits",
+        "We use HTTPS for network transmission and technical access controls for service operation. No storage or transmission method is completely secure. We retain information for the purposes described here and applicable obligations; deletion of active account content does not necessarily remove limited records from existing backups immediately. Contact us for a retention or deletion inquiry."
+      ],
+      [
+        "Children and regional rights",
+        "Solpally is not designed for children below the minimum age required in their region. If you believe a child has provided personal information without the required permission, contact us. Depending on your location, you may have rights to access, correction, deletion, portability, restriction, objection, withdrawal of consent, or a complaint to your data protection authority. Contact {email} to exercise applicable rights."
       ]
     ],
     "termsIntro": "These terms describe use of Solpally, provided by {operator}. Apple's standard end user license agreement also applies to the iOS app.",
@@ -123,6 +135,14 @@
       [
         "Changes and contact",
         "We may update the service and these terms. Mandatory consumer rights in your region remain unaffected. For questions or service issues, contact {email}."
+      ],
+      [
+        "Content and intellectual property",
+        "You retain rights you have in content you submit and permit us and our service providers to process it as needed to operate the service. This does not transfer ownership of your content to Solpally. App software, branding, and character artwork remain subject to their respective intellectual property rights. AI output may be similar to other output and is not guaranteed to be accurate, unique, or eligible for copyright protection."
+      ],
+      [
+        "Changes, interruptions, and consumer rights",
+        "We may maintain, change, or restrict the service to address security, misuse, or technical issues. We do not promise permanent access to a particular character or error-free AI responses. Nothing in these terms excludes mandatory consumer protections or liability that cannot lawfully be excluded. Material changes will be reflected in the updated terms and, when appropriate, communicated through the service."
       ]
     ],
     "appleEula": "Read Apple's standard EULA",
@@ -164,7 +184,11 @@
     "aiNotice": "AI 角色 · 讓日常多一點陪伴",
     "characters": "不同的生活，<br>各自的聲音。",
     "characterIntro": "每個角色都有自己的語言、個性與關心人的方式。即使切換 App 語言，角色的名字和介紹仍保留原本的語言。",
-    "languageLabels": { "ja": "日語", "en": "英語", "zh-Hant": "繁體中文" },
+    "languageLabels": {
+      "ja": "日語",
+      "en": "英語",
+      "zh-Hant": "繁體中文"
+    },
     "howTitle": "不必趕時間，也不用想好開場白。",
     "steps": [
       [
@@ -240,6 +264,18 @@
       [
         "聯絡與更新",
         "隱私相關問題請聯絡 {email}。處理方式變更時，我們會更新此頁及上方日期。"
+      ],
+      [
+        "可選資訊與服務運作",
+        "你可自行決定訊息、個人介紹及回饋中提供的內容。我們也會處理帳戶識別碼、語言偏好、服務請求和錯誤資訊，以及在啟用時的推播權杖，用於提供回覆、維護安全、排查問題及傳送你允許的通知。請避免提供密碼、付款資料及不必要的敏感資訊。"
+      ],
+      [
+        "安全與保留限制",
+        "我們使用 HTTPS 傳輸與技術存取控制來運作服務，但任何儲存或傳輸方式均無法保證絕對安全。資訊依本政策目的及適用義務保留；刪除使用中帳戶內容，不代表現有備份中的有限紀錄會立即全部移除。如需查詢保留或刪除情況，請聯絡我們。"
+      ],
+      [
+        "兒童及地區權利",
+        "Solpally 並非為未達所在地最低適用年齡的兒童設計。如你認為兒童未取得必要許可便提供了個人資訊，請聯絡我們。依所在地法律，你可能享有查閱、更正、刪除、可攜、限制、反對處理、撤回同意或向資料保護機關申訴的權利。可透過 {email} 提出適用的權利請求。"
       ]
     ],
     "termsIntro": "本條款適用於 {operator} 提供的 Solpally 服務。iOS App 亦適用 Apple 標準使用者授權協議。",
@@ -271,6 +307,14 @@
       [
         "變更與聯絡",
         "我們可能更新服務及本條款。你所在地不得排除的消費者權利不受影響。如有問題，請聯絡 {email}。"
+      ],
+      [
+        "內容與智慧財產權",
+        "你保有對所提交內容原有的權利，並允許我們及服務供應商在提供服務所需範圍內處理內容；此許可不代表內容所有權轉移給 Solpally。App 軟體、品牌和角色美術受各自智慧財產權保護。AI 輸出可能與其他輸出相似，我們不保證其準確、獨特或具備著作權保護資格。"
+      ],
+      [
+        "服務變更、中斷與消費者權利",
+        "我們可能因維護、安全、濫用或技術問題調整或限制服務，無法承諾特定角色永久可用或 AI 回覆完全無誤。本條款不排除強制適用的消費者權利及依法不得排除的責任。重大變更將反映於更新條款，並在適當時透過服務通知。"
       ]
     ],
     "appleEula": "閱讀 Apple 標準授權協議",
@@ -392,6 +436,18 @@
       [
         "お問い合わせと変更",
         "プライバシーに関するお問い合わせは{email}までご連絡ください。取り扱いの変更時は本ページと更新日を改定します。"
+      ],
+      [
+        "任意の情報とサービス運営",
+        "メッセージ、自己紹介、フィードバックに含める内容はご自身で選べます。また、アカウント識別子、言語設定、リクエストやエラーの情報、有効な場合のプッシュ通知トークンを処理し、返信、安全性の維持、問題の調査、許可された通知の配信に使用します。パスワード、決済情報、不要な機密情報は送信しないでください。"
+      ],
+      [
+        "安全性と保存の制限",
+        "通信にはHTTPSを使用し、サービス運営に技術的なアクセス制御を用います。ただし、完全に安全な保存・通信方法はありません。本ポリシーの目的および適用される義務のために情報を保存します。稼働中のアカウントの内容を削除しても、既存のバックアップの限定的な記録が直ちにすべて消えるとは限りません。保存や削除についてはお問い合わせください。"
+      ],
+      [
+        "子どもと地域ごとの権利",
+        "Solpallyは、居住地域で適用される最低年齢に達していない子ども向けではありません。必要な許可なく子どもが情報を提供したと思われる場合はご連絡ください。地域により、アクセス、訂正、削除、移転、処理の制限・異議、同意の撤回、監督機関への申立てなどの権利が認められることがあります。適用される権利の請求は{email}までご連絡ください。"
       ]
     ],
     "termsIntro": "本規約は{operator}が提供するSolpallyの利用について定めます。iOSアプリにはAppleの標準使用許諾契約も適用されます。",
@@ -423,6 +479,14 @@
       [
         "変更とお問い合わせ",
         "サービスと本規約を更新する場合があります。お住まいの地域で排除できない消費者の権利は妨げられません。ご質問は{email}までご連絡ください。"
+      ],
+      [
+        "コンテンツと知的財産",
+        "送信したコンテンツに対する既存の権利は利用者に残ります。利用者はサービス提供に必要な範囲で、当方およびサービス提供事業者による処理を許可します。所有権の移転ではありません。アプリのソフトウェア、ブランド、キャラクターの画像にはそれぞれの知的財産権が適用されます。AIの出力は他の出力と似る場合があり、正確性、独自性、著作権保護の対象となることは保証されません。"
+      ],
+      [
+        "変更、中断、消費者の権利",
+        "保守、安全対策、不正利用、技術上の問題への対応のため、サービスを変更または制限する場合があります。特定のキャラクターの恒久的な提供やAIの誤りのない応答は保証しません。強行法規による消費者保護や、法的に除外できない責任は本規約によって排除されません。重要な変更は規約の更新に反映し、適切な場合にはサービス内でもお知らせします。"
       ]
     ],
     "appleEula": "Appleの標準使用許諾契約を読む",
