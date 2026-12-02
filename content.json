@@ -122,7 +122,7 @@
       ],
       [
         "Energy and subscriptions",
-        "Daily energy and membership benefits are shown in the app. Conversation usage consumes energy; reference conversation quantities are estimates. Unused daily energy does not carry over unless explicitly stated. Subscription prices and billing periods are presented by Apple's purchase interface for your storefront."
+        "Daily energy and membership benefits are shown in the app. Conversation usage consumes energy; reference conversation quantities are estimates. Unused daily energy does not carry over unless explicitly stated. Subscription prices and billing periods are presented by Apple's purchase interface for your storefront. Multipliers compare daily energy with the free trial, not message counts. Energy use depends on actual input and output tokens; longer messages and context use more. All plans use the same model and characters."
       ],
       [
         "Renewal, cancellation, and refunds",
@@ -294,7 +294,7 @@
       ],
       [
         "體力與訂閱",
-        "每日體力與會員權益以 App 顯示為準。對話消耗體力，參考對話量屬估算。除非另有說明，未用完的每日體力不累積。價格與計費週期以你所在地 Apple 購買介面的資訊為準。"
+        "每日體力與會員權益以 App 顯示為準。對話消耗體力，參考對話量屬估算。除非另有說明，未用完的每日體力不累積。價格與計費週期以你所在地 Apple 購買介面的資訊為準。 倍數比較的是每日體力，不代表固定訊息數量。體力依實際輸入與輸出 token 扣除，較長訊息與上下文會消耗更多；所有套餐使用相同模型和角色。"
       ],
       [
         "續訂、取消與退款",
@@ -466,7 +466,7 @@
       ],
       [
         "エネルギーと購読",
-        "毎日のエネルギーや会員特典はアプリ内に表示します。会話でエネルギーを消費し、会話回数の目安は推定です。別途記載がない限り、未使用の毎日のエネルギーは繰り越されません。価格と請求期間はAppleの購入画面をご確認ください。"
+        "毎日のエネルギーや会員特典はアプリ内に表示します。会話でエネルギーを消費し、会話回数の目安は推定です。別途記載がない限り、未使用の毎日のエネルギーは繰り越されません。価格と請求期間はAppleの購入画面をご確認ください。 倍率は無料体験の1日分のエネルギーとの比較で、メッセージ数を保証するものではありません。実際の入力・出力トークンに応じて消費し、長いメッセージや文脈では多く使います。全プランで同じモデルとキャラクターを利用できます。"
       ],
       [
         "更新・解約・返金",
