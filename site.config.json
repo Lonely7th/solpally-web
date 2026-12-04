@@ -4,5 +4,15 @@
   "supportEmail": "solpally@yeah.net",
   "appStoreUrl": "",
   "apiUrl": "https://open.aibusgo.com:8467",
-  "updatedAt": "2026-12-04"
+  "updatedAt": "2026-12-04",
+  "charactersPerPage": 10,
+  "characterTarget": 1000,
+  "featuredCharacterIds": [
+    "onodera-rin",
+    "noah",
+    "shen-zhiyao",
+    "alex",
+    "xu-qinghe",
+    "emily"
+  ]
 }

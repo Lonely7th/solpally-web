@@ -2,7 +2,8 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import "./build.mjs";
+import { buildSite } from "./build.mjs";
+await buildSite({ sync: true });
 
 const root = path.resolve(fileURLToPath(new URL("../dist/", import.meta.url)));
 const mime = {
