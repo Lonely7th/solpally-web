@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import "./build.mjs";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
+const legal = JSON.parse(await readFile(new URL("../legal.json", import.meta.url), "utf8"));
 let count = 0;
 for (const locale of ["en", "zh-Hant", "ja"]) {
   for (const page of ["index", "privacy", "terms", "support"]) {
@@ -14,6 +15,12 @@ for (const locale of ["en", "zh-Hant", "ja"]) {
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, file);
     assert(!/\{(?:email|operator)\}/.test(html), file);
     assert(html.includes("Solpally Labs"), file);
+    if (page === "privacy" || page === "terms")
+      assert(html.includes(`datetime="${legal.updatedAt}"`), file);
+    if (page === "privacy") {
+      for (const href of ["https://expo.dev/privacy", "https://www.apple.com/legal/privacy/", "https://vercel.com/legal/privacy-notice", "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"])
+        assert(html.includes(`href="${href}"`), `Missing provider link in ${file}`);
+    }
     assert(html.includes("solpally@yeah.net"), file);
     assert(!html.includes("api.solpally.com"), file);
     assert(

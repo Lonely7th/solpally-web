@@ -73,7 +73,8 @@ npm.cmd run check
 ## 修改内容
 
 - `site.config.json`：网站正式域名、运营主体、联系邮箱、下载链接、更新日期。
-- `content.json`：三种语言的官网、隐私、条款和支持文案。
+- `content.json`：三种语言的官网与支持文案。
+- `legal.json`：与 App 同源的三种语言隐私政策及使用条款，构建时注入法律页面。
 - `characters.json`：现有 App 角色的原生语言名称与介绍。
 - `public/assets/`：从 Solpally 项目复制的已确定图片，独立于后端运行。
 - `public/styles.css`：页面样式和响应式布局。
@@ -88,3 +89,15 @@ npm.cmd run check
 - 确认 API 在外部网络能返回 `{"ok":true}`，并在 App 测试 Apple 登录、角色图片、聊天和购买。
 - 网站正式域名可用后再更新 App Store Connect 的 Privacy Policy / Support / Marketing URL。
 - 本仓库没有配置任何自动提交审核或自动发布 App 的动作。
+
+
+## 法律正文同步
+
+App 的 `apps/mobile/src/content/legal.json` 是法律正文来源。本仓库 `legal.json` 为同步副本；不要再向营销文案 `content.json` 添加独立的隐私或条款正文。修改 App 后在 App 仓库运行：
+
+```powershell
+python scripts/sync_legal_content.py --web-root D:/workspace/solpally-web
+python scripts/sync_legal_content.py --web-root D:/workspace/solpally-web --check
+```
+
+随后提交两个仓库。Vercel 部署新网站提交后，公开政策才会更新；App 内正文仍需刷新开发包或重建正式包。2026-12-04 版本补充个人资料、AI 处理、推送、保留／删除和相关选择。App Store Connect 隐私申报需另外更新，详见 App 仓库 `docs/APP_PRIVACY_REVIEW.md`。

@@ -1,0 +1,317 @@
+{
+  "updatedAt": "2026-12-04",
+  "operator": "Solpally Labs",
+  "email": "solpally@yeah.net",
+  "siteUrl": "https://solpally.com",
+  "locales": {
+    "en": {
+      "privacyIntro": "This policy explains how {operator} processes information when you use Solpally and this website.",
+      "privacySections": [
+        [
+          "Account and optional profile",
+          "We process your Apple sign-in identifier and, if Apple supplies it, your email or private relay address to create, authenticate and secure your account. In About me you may provide a name or nickname, age, gender and an introduction. All four fields are optional; leaving them blank does not prevent chatting. We store them with your account and use them as reference for AI conversations. A nickname is sufficient; a legal name or date of birth is not required."
+        ],
+        [
+          "Conversations and personalization",
+          "We store messages, AI replies, conversation timestamps, summaries, memories and per-friend mood/familiarity state to continue conversations and personalize responses. Derived memories and relationship state may be inferred from your conversations and may be inaccurate. Ending or switching a conversation keeps its records; it does not delete them."
+        ],
+        [
+          "AI processing and recipients",
+          "After your explicit AI-processing consent, we send your messages, the optional profile you filled in and necessary recent history, summaries, memories or other relevant context to the disclosed AI provider for replies, summaries, memory extraction and optional proactive messages. The current provider is DeepSeek. Provider details are available from the consent screen and AI & privacy permissions. DeepSeek privacy policy: https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html . We do not intentionally attach your Apple login credentials, payment credentials or push token to model requests; information you type into messages or your profile is part of the content sent. Provider retention and any model-improvement uses depend on applicable service terms and settings; we make no blanket zero-retention or no-training guarantee for providers."
+        ],
+        [
+          "Notifications and proactive messages",
+          "If you enable notifications, we process an installation identifier, Expo push token, notification preference, delivery status and recent app/chat visibility to deliver and avoid unnecessary alerts. Expo Push Service and Apple Push Notification service process the token and notification payload, including the friend name, AI message text and account/conversation/message identifiers needed to open the right chat. Previews may appear on your lock screen; you can hide previews in iPhone settings or disable notifications. Disabling delivery does not delete messages or disable AI processing. Expo privacy policy: https://expo.dev/privacy . Apple privacy policy: https://www.apple.com/legal/privacy/ ."
+        ],
+        [
+          "Purchases and energy",
+          "Apple handles payment card details; we do not receive them. We process Apple-signed app/transaction evidence needed for verification, transaction and original-transaction identifiers, product, price/currency when supplied, subscription status, renewal/refund information and Production/Sandbox environment. We link these to your account and record token usage, energy consumption, trial dates and eligibility to provide benefits, restore purchases, reconcile payments and prevent abuse."
+        ],
+        [
+          "Support, diagnostics and usage",
+          "Feedback can include your text, an optional contact email, language, app version and platform. It may be submitted without signing in and is not automatically removed with an account. Email support also processes the messages you send us. Service infrastructure may process IP addresses, request paths/times, response codes, error information and usage/performance statistics for security, troubleshooting, capacity and cost management. App diagnostic logging is designed to avoid message bodies and credentials."
+        ],
+        [
+          "Hosting, access and sharing",
+          "The app API uses cloud hosting and storage. Vercel hosts the public website and may process technical access/security logs; visiting the website does not itself upload your in-app chats. Website hosting notice: https://vercel.com/legal/privacy-notice . Authorized operators and service providers may access data as necessary for delivery, support, security and applicable obligations. Provider processing is governed by applicable service terms and data-protection requirements; their notices explain their own practices. We may disclose information where required by a valid legal process or necessary to protect rights and safety."
+        ],
+        [
+          "Purposes and advertising",
+          "We process data to deliver the service you request, personalize companionship, maintain consent and account security, provide support, measure service usage/costs and meet applicable obligations. Depending on applicable law, processing relies on service performance, consent, legal duties or permitted legitimate interests in security and operation. The current app and website do not include advertising or cross-app advertising-tracking SDKs. We do not sell your chats to fund the service."
+        ],
+        [
+          "Your choices and withdrawal",
+          "You can edit or reset your optional profile in About me, manage delivery in Notifications, withdraw AI-processing consent in AI & privacy permissions, or request account deletion in Account settings. AI-processing consent is required to sign in and use AI features; public browsing remains available without it. After withdrawal we stop initiating new AI processing for your account; it cannot recall data already transmitted. Reset clears the current profile for future requests, not the same information already in messages, summaries, memories or previously submitted tasks."
+        ],
+        [
+          "Retention",
+          "We keep active account data and conversation context for the account-based service until you change it, request deletion or it is no longer necessary. Financial, trial-eligibility, consent, diagnostic and security records may be kept for reconciliation, fraud prevention, dispute handling or applicable obligations, based on the purpose, record sensitivity and legal requirements. Backups may retain earlier copies after active records are cleared and require separate rotation or maintenance; immediate removal from every backup is not promised. Provider retention follows the applicable provider terms. Contact us about a specific retention or deletion request."
+        ],
+        [
+          "Account deletion and retained records",
+          "Deleting an account clears its current profile/preferences, active chat content, summaries, memories, relationship state and push bindings through the deletion process, and revokes app access. Limited transaction/subscription, energy/security and anti-abuse records may remain where necessary, including a hashed Apple identifier and trial activation record that prevent repeated free trials. These identifiers are pseudonymous, not necessarily anonymous. Eligible financial records may be relinked if the same Apple identity creates another account; deleted chats are not restored by that recovery. Separately submitted feedback or email may require a separate request. Account deletion does not cancel Apple subscriptions."
+        ],
+        [
+          "Local storage and confidentiality",
+          "The app uses system secure storage for login credentials and local storage for preferences and cached content. Signing out or successfully deleting the account clears the associated app cache; device-level settings or backups may retain separate copies. We use HTTPS and access controls. Chats are not published to other users, but cloud/AI processing and necessary authorized access mean this is not a promise that no third party can ever access content. No storage or transmission method is completely secure. Avoid submitting passwords, card details or unnecessary sensitive information about yourself or others."
+        ],
+        [
+          "International processing and regional rights",
+          "Cloud, AI and notification providers may process data outside your country. DeepSeek states that it processes and stores personal data in the People's Republic of China; other providers may operate in other regions. Depending on your location and applicable exceptions, you may request access, correction, deletion, portability, restriction, objection or withdrawal of consent, or complain to a competent authority. Contact us for processing-location and rights requests; we may need proportionate identity verification."
+        ],
+        [
+          "Children, contact and changes",
+          "Solpally is not directed to children who cannot lawfully consent to its use in their location without required guardian authorization. The optional age field is not an age-verification system. Contact us if you believe a child's data was provided without required permission. Solpally Labs is responsible for the processing described here. For privacy requests, email {email}. We will update this policy and its date when practices change and seek renewed permission where required."
+        ]
+      ],
+      "termsIntro": "These terms describe use of Solpally, provided by {operator}. Apple's standard end user license agreement also applies to the iOS app.",
+      "termsSections": [
+        [
+          "AI companionship",
+          "Characters and their experiences are fictional and generated using AI. They are not real people. Do not rely on replies for medical, legal, financial, emergency, or other professional decisions."
+        ],
+        [
+          "Accounts and responsible use",
+          "The iOS app uses Sign in with Apple. Keep access to your Apple account secure. Meet the applicable age requirements shown for the app in your region. Do not use the service for unlawful activity, exploitation, harassment, or attempts to compromise the service or another person's data."
+        ],
+        [
+          "Conversations and availability",
+          "The app supports one active character conversation at a time. Changing characters closes the current conversation without deleting its messages. A closed conversation can be resumed when that character is offered again. Character availability and AI responses can change, and uninterrupted availability is not guaranteed."
+        ],
+        [
+          "Energy and subscriptions",
+          "Daily energy and membership benefits are shown in the app. Conversation usage consumes energy; reference conversation quantities are estimates. Unused daily energy does not carry over unless explicitly stated. Subscription prices and billing periods are presented by Apple's purchase interface for your storefront. Multipliers compare daily energy with the free trial, not message counts. Energy use depends on actual input and output tokens; longer messages and context use more. All plans use the same model and characters."
+        ],
+        [
+          "Renewal, cancellation, and refunds",
+          "Subscriptions renew automatically unless canceled through your Apple subscription settings. Apple manages billing and applicable refund requests. Deleting your Solpally account does not cancel your subscription. You can restore eligible purchases from the app."
+        ],
+        [
+          "Your content and privacy",
+          "Only submit content you are entitled to share. Your content is processed to provide conversations and related features as described in the privacy policy. Do not submit another person's private information without authorization."
+        ],
+        [
+          "Changes and contact",
+          "We may update the service and these terms. Mandatory consumer rights in your region remain unaffected. For questions or service issues, contact {email}."
+        ],
+        [
+          "Content and intellectual property",
+          "You retain rights you have in content you submit and permit us and our service providers to process it as needed to operate the service. This does not transfer ownership of your content to Solpally. App software, branding, and character artwork remain subject to their respective intellectual property rights. AI output may be similar to other output and is not guaranteed to be accurate, unique, or eligible for copyright protection."
+        ],
+        [
+          "Changes, interruptions, and consumer rights",
+          "We may maintain, change, or restrict the service to address security, misuse, or technical issues. We do not promise permanent access to a particular character or error-free AI responses. Nothing in these terms excludes mandatory consumer protections or liability that cannot lawfully be excluded. Material changes will be reflected in the updated terms and, when appropriate, communicated through the service."
+        ]
+      ],
+      "updated": "Last updated",
+      "operator": "Operated by",
+      "appleEula": "Read Apple's standard EULA"
+    },
+    "zh-Hant": {
+      "privacyIntro": "本政策說明 {operator} 如何在你使用 Solpally 及本網站時處理相關資訊。",
+      "privacySections": [
+        [
+          "帳號與選填的個人資料",
+          "我們處理 Apple 登入識別碼，以及 Apple 提供時的電子郵件或隱藏郵件地址，用於建立、驗證及保護帳號。「關於我」可填寫姓名／稱呼、年齡、性別與自我介紹，四項皆為選填；留空不影響聊天。我們將資料與帳號一起儲存，供 AI 對話參考。使用暱稱即可，不要求真實姓名或出生日期。"
+        ],
+        [
+          "對話與個人化",
+          "我們儲存訊息、AI 回覆、對話時間、摘要、記憶，以及每位朋友對你的心情與熟悉度狀態，以延續對話並提供個人化回應。記憶和關係狀態可能由對話推導，亦可能有誤。結束或切換對話會保留記錄，不等同刪除。"
+        ],
+        [
+          "AI 處理與接收者",
+          "在你明確同意 AI 處理後，我們會將訊息、你填寫的選填個人資料，以及必要的近期對話、摘要、記憶或其他相關背景，傳送給已揭露的 AI 服務商，用於回覆、摘要、記憶提取及啟用時的主動來信。目前服務商為 DeepSeek，可在授權頁及「AI 與隱私授權」查看服務商資訊。DeepSeek 隱私政策： https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html 。我們不會主動將你的 Apple 登入憑證、付款憑證或推播令牌附加到模型請求；你自行填入聊天或個人資料的資訊，則屬於傳送內容。服務商的保存方式及可能的模型改進用途依其適用條款和設定而定；我們不對所有服務商作出零留存或絕不用於訓練的概括承諾。"
+        ],
+        [
+          "通知與主動來信",
+          "開啟通知後，我們處理安裝識別碼、Expo 推播令牌、通知偏好、投遞狀態及近期 App／聊天可見狀態，以投遞並避免不必要的提醒。Expo Push Service 與 Apple 推播服務會處理令牌及通知內容，包括朋友姓名、AI 來信正文，以及開啟對應聊天所需的帳號、對話和訊息識別碼。鎖定畫面可能顯示預覽，可在 iPhone 設定隱藏預覽或關閉通知。關閉投遞不會刪除訊息，也不等同撤回 AI 授權。Expo 隱私政策： https://expo.dev/privacy 。Apple 隱私政策： https://www.apple.com/legal/privacy/ 。"
+        ],
+        [
+          "付款與體力",
+          "付款卡片資料由 Apple 處理，我們不會收到。我們處理驗證所需的 Apple 簽名 App／交易憑據、交易及原始交易識別碼、商品、Apple 提供時的價格與幣別、訂閱狀態、續訂／退款資訊及正式／沙盒環境。這些記錄與帳號關聯，並結合 token 用量、體力消耗、體驗日期與資格，提供權益、恢復購買、對帳及防止濫用。"
+        ],
+        [
+          "支援、診斷與用量",
+          "意見回報可包含文字、選填聯絡信箱、語言、App 版本與平台；回報可在未登入時提交，不會隨帳號自動刪除。郵件支援亦會處理你寄來的內容。服務基礎設施可能處理 IP 位址、請求路徑／時間、回應代碼、錯誤及用量／效能統計，以維護安全、排查問題及管理容量與成本。App 業務診斷紀錄的設計會避免記錄聊天正文和憑證。"
+        ],
+        [
+          "代管、存取與分享",
+          "App API 使用雲端代管與儲存。公開網站由 Vercel 代管，可能產生技術存取與安全紀錄；單純瀏覽網站不會將 App 內聊天上傳至網站。網站代管政策： https://vercel.com/legal/privacy-notice 。經授權的營運人員及服務供應商可能在提供服務、支援、安全與適用義務所需範圍內存取資料。供應商處理受適用服務條款和資料保護要求約束，其政策說明各自的處理方式。我們也可能依有效法律程序，或為保護權益與安全而必要時揭露資料。"
+        ],
+        [
+          "處理目的與廣告",
+          "我們處理資料以提供你要求的服務、個人化陪伴、維護授權與帳號安全、提供支援、統計服務用量及成本，並履行適用義務。依適用法律，處理依據包括履行服務、同意、法律義務，或法律允許的安全與營運正當利益。目前 App 與網站未加入廣告投放或跨 App 廣告追蹤 SDK，不以出售聊天內容作為營收來源。"
+        ],
+        [
+          "你的選擇與撤回",
+          "你可在「關於我」編輯或重置選填資料，在通知設定管理投遞，在「AI 與隱私授權」撤回 AI 處理同意，或在帳號設定申請刪除帳號。登入及使用 AI 功能需要 AI 處理授權，未授權仍可瀏覽公開頁面。撤回後，我們停止為帳號發起新的 AI 處理，但無法收回已傳送的資料。重置會清空後續請求使用的目前個人資料，不會同時刪除訊息、摘要、記憶或已提交任務中已有的相同資訊。"
+        ],
+        [
+          "保存期限",
+          "我們在提供帳號服務所需期間保留目前帳號資料及對話背景，直到你修改、請求刪除或不再需要。付款、體驗資格、授權、診斷與安全紀錄可能因對帳、防詐、爭議處理或適用義務而繼續保存，依用途、敏感程度和法律要求判斷必要期間。備份在目前資料清理後仍可能保有較早副本，需要另行輪替或維護，無法承諾立即從所有備份移除。服務商的保存依其適用條款處理。特定保存或刪除需求請聯絡我們。"
+        ],
+        [
+          "帳號刪除與保留項目",
+          "刪除流程會清理目前個人資料／偏好、有效聊天內容、摘要、記憶、關係狀態及推播綁定，並撤銷 App 存取。在必要範圍內，仍可能保留少量交易／訂閱、體力／安全與防濫用紀錄，包括防止重複領取免費體驗的 Apple 識別碼雜湊和體驗啟用記錄；這些是化名化識別，不代表完全匿名。相同 Apple 身分重新建立帳號時，可重新關聯符合條件的付款記錄，但不藉此恢復已刪除的聊天。另行提交的回報或郵件可能需要單獨請求。刪除帳號不會取消 Apple 訂閱。"
+        ],
+        [
+          "本機儲存與保密",
+          "App 使用系統安全儲存保存登入憑證，並在本機保存偏好與快取內容。登出或成功刪除帳號後會清理對應 App 快取；裝置設定或備份可能另有副本。我們使用 HTTPS 與存取控制。聊天不會公開展示給其他使用者，但雲端／AI 處理及必要的授權存取，不代表任何第三方都絕對無法存取。沒有儲存或傳輸方式能保證完全安全。請避免提交密碼、卡片資料，或你與他人不必要的敏感資訊。"
+        ],
+        [
+          "跨境處理與地區權利",
+          "雲端、AI 與通知供應商可能在你所在國家以外處理資料。DeepSeek 說明其會在中華人民共和國處理和儲存個人資料；其他供應商可能於其他地區營運。依所在地法律及適用例外，你可請求存取、更正、刪除、可攜、限制、反對處理、撤回同意，或向主管機關申訴。處理地點或權利需求請聯絡我們；我們可能需要適度驗證身分。"
+        ],
+        [
+          "兒童、聯絡與更新",
+          "Solpally 不面向依所在地法律尚不能自行同意、亦未取得必要監護人許可的兒童。選填年齡欄位不是年齡驗證系統。若認為兒童資料在缺少必要許可下提交，請聯絡我們。本政策所述處理由 Solpally Labs 負責，隱私需求請寄至 {email}。處理方式改變時，我們會更新政策與日期，並在需要時重新取得許可。"
+        ]
+      ],
+      "termsIntro": "本條款適用於 {operator} 提供的 Solpally 服務。iOS App 亦適用 Apple 標準使用者授權協議。",
+      "termsSections": [
+        [
+          "AI 陪伴",
+          "角色及其經歷屬虛構內容，使用 AI 生成，並非真人。請勿依賴回覆作醫療、法律、財務、緊急處置或其他專業決策。"
+        ],
+        [
+          "帳號與合理使用",
+          "iOS App 使用 Apple 登入。請妥善保護你的 Apple 帳號，並符合所在地 App 顯示的適用年齡要求。不得用於違法、剝削、騷擾，或侵害服務與他人資料安全的行為。"
+        ],
+        [
+          "對話與可用性",
+          "同一時間僅有一位角色的對話處於啟用狀態。切換角色會關閉原對話，但不刪除訊息；角色再次出現時可繼續對話。角色供應與 AI 回覆可能變動，我們不保證服務永不中斷。"
+        ],
+        [
+          "體力與訂閱",
+          "每日體力與會員權益以 App 顯示為準。對話消耗體力，參考對話量屬估算。除非另有說明，未用完的每日體力不累積。價格與計費週期以你所在地 Apple 購買介面的資訊為準。 倍數比較的是每日體力，不代表固定訊息數量。體力依實際輸入與輸出 token 扣除，較長訊息與上下文會消耗更多；所有套餐使用相同模型和角色。"
+        ],
+        [
+          "續訂、取消與退款",
+          "訂閱會自動續訂，除非你透過 Apple 訂閱設定取消。Apple 處理收費與適用的退款申請。刪除 Solpally 帳號不會取消訂閱；符合條件的購買可在 App 中回復。"
+        ],
+        [
+          "你的內容與隱私",
+          "請僅提交你有權分享的內容。相關內容依隱私政策處理，用於對話與相關功能。未經授權，請勿提交他人的私人資訊。"
+        ],
+        [
+          "變更與聯絡",
+          "我們可能更新服務及本條款。你所在地不得排除的消費者權利不受影響。如有問題，請聯絡 {email}。"
+        ],
+        [
+          "內容與智慧財產權",
+          "你保有對所提交內容原有的權利，並允許我們及服務供應商在提供服務所需範圍內處理內容；此許可不代表內容所有權轉移給 Solpally。App 軟體、品牌和角色美術受各自智慧財產權保護。AI 輸出可能與其他輸出相似，我們不保證其準確、獨特或具備著作權保護資格。"
+        ],
+        [
+          "服務變更、中斷與消費者權利",
+          "我們可能因維護、安全、濫用或技術問題調整或限制服務，無法承諾特定角色永久可用或 AI 回覆完全無誤。本條款不排除強制適用的消費者權利及依法不得排除的責任。重大變更將反映於更新條款，並在適當時透過服務通知。"
+        ]
+      ],
+      "updated": "更新日期",
+      "operator": "營運者",
+      "appleEula": "閱讀 Apple 標準授權協議"
+    },
+    "ja": {
+      "privacyIntro": "本ポリシーでは、{operator}がSolpallyおよび本ウェブサイトの利用に伴う情報をどのように取り扱うかを説明します。",
+      "privacySections": [
+        [
+          "アカウントと任意のプロフィール",
+          "アカウントの作成、認証、安全確保のため、Apple のサインイン識別子と、Apple から提供される場合はメールアドレスまたは非公開転送アドレスを処理します。「わたしについて」では名前・呼び名、年齢、性別、自己紹介を任意で入力できます。すべて空欄でも会話できます。これらはアカウントに保存し、AI の会話の参考にします。本名や生年月日は必要なく、ニックネームで構いません。"
+        ],
+        [
+          "会話とパーソナライズ",
+          "会話の継続と個別の応答のため、メッセージ、AI の返信、送信時刻、要約、記憶、友達ごとの気分・親しさを保存します。記憶や関係の状態は会話から推測されることがあり、誤りを含む場合があります。会話の終了や相手の変更では記録は残り、削除されません。"
+        ],
+        [
+          "AI 処理と送信先",
+          "AI 処理への明示的な同意後、メッセージ、入力した任意のプロフィール、必要な最近の会話、要約、記憶などを開示済みの AI 提供者へ送り、返信、要約、記憶の抽出、および有効な場合の自発的なメッセージを生成します。現在の提供者は DeepSeek です。同意画面と「AI とプライバシーの許可」で提供者を確認できます。DeepSeek のポリシー： https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html 。Apple のログイン認証情報、支払い認証情報、プッシュトークンを意図的にモデル要求へ付加することはありません。ただし、会話やプロフィールに自分で入力した情報は送信内容に含まれます。提供者の保存方法やモデル改善への利用は適用される規約・設定によります。提供者全般について、保存や学習利用が一切ないとの保証はしません。"
+        ],
+        [
+          "通知と友達からのメッセージ",
+          "通知を有効にすると、インストール識別子、Expo プッシュトークン、通知設定、配信状態、最近のアプリ・会話の表示状態を処理し、必要な通知を届けます。Expo Push Service と Apple のプッシュ通知サービスは、トークンと、友達の名前、AI メッセージ本文、正しい会話を開くためのアカウント・会話・メッセージ識別子を含む通知を処理します。ロック画面に内容が表示される場合があります。iPhone の設定でプレビューを隠すか、通知を無効にできます。通知の停止はメッセージの削除や AI 処理の同意撤回ではありません。Expo： https://expo.dev/privacy 。Apple： https://www.apple.com/legal/privacy/ 。"
+        ],
+        [
+          "購入とエネルギー",
+          "カード情報は Apple が扱い、当社は受け取りません。検証に必要な Apple 署名付きアプリ・取引情報、取引と元の取引の識別子、商品、提供される価格・通貨、購読状態、更新・返金情報、Production／Sandbox 環境を処理します。これらをアカウントに関連付け、token 使用量、エネルギー消費、体験開始日・資格とともに、権利の提供、購入の復元、照合、不正防止に利用します。"
+        ],
+        [
+          "サポート、診断と使用量",
+          "フィードバックには本文、任意の連絡用メール、言語、アプリのバージョン、プラットフォームが含まれます。未ログインでも送信でき、アカウント削除では自動削除されません。メールでのお問い合わせ内容も処理します。サービス基盤は、安全性、障害調査、容量・費用管理のため、IP アドレス、要求のパス・時刻、応答コード、エラー、使用量・性能の統計を処理する場合があります。アプリの業務診断ログは、会話本文や認証情報を記録しない設計です。"
+        ],
+        [
+          "ホスティング、アクセスと共有",
+          "アプリ API はクラウドのホスティングと保存サービスを利用します。公開サイトは Vercel がホストし、技術的なアクセス・安全性ログが発生する場合があります。サイトを見るだけでアプリ内の会話がサイトへ送られることはありません。ホスティングのポリシー： https://vercel.com/legal/privacy-notice 。権限を持つ運営担当者と提供者は、配信、サポート、安全性、適用される義務に必要な範囲でデータへアクセスする場合があります。提供者の処理には適用規約とデータ保護要件が適用され、独自の処理は各社のポリシーで説明されています。有効な法的手続きへの対応や、権利・安全の保護に必要な場合も開示することがあります。"
+        ],
+        [
+          "利用目的と広告",
+          "要求されたサービス、会話体験のパーソナライズ、同意とアカウントの安全性、サポート、使用量・費用の統計、適用義務のために処理します。適用法に応じ、サービスの履行、同意、法的義務、または安全性・運営に関する認められた正当な利益が根拠となります。現在のアプリとサイトには広告配信やアプリをまたぐ広告追跡 SDK はなく、会話の販売を収益源としていません。"
+        ],
+        [
+          "選択と同意の撤回",
+          "プロフィールは「わたしについて」で編集・リセットでき、通知設定で配信を管理し、「AI とプライバシーの許可」で AI 処理への同意を撤回し、アカウント設定で削除を申請できます。ログインと AI 機能には AI 処理への同意が必要ですが、公開ページは同意なしで閲覧できます。撤回後は新たな AI 処理を開始しませんが、送信済みのデータを取り戻すことはできません。リセットは今後の要求で使う現在のプロフィールを消去するもので、会話、要約、記憶、送信済みタスクに含まれる同じ情報まで削除するものではありません。"
+        ],
+        [
+          "保存期間",
+          "アカウントと会話の情報は、サービス提供に必要な期間、変更、削除の要求、または不要になるまで保存します。支払い、体験資格、同意、診断、安全性の記録は、照合、不正防止、紛争対応、適用義務のため、目的、機密性、法的要件に応じて保持する場合があります。稼働中データの消去後も、バックアップの過去のコピーは別の更新・保守が必要となるため、すべてから即時に消去されるとは限りません。提供者の保存は各規約によります。個別の保存・削除に関するご要望はお問い合わせください。"
+        ],
+        [
+          "アカウント削除と残る記録",
+          "削除処理では現在のプロフィール・設定、稼働中の会話本文、要約、記憶、関係の状態、プッシュの紐付けを消去し、アプリへのアクセスを失効させます。必要な範囲で、取引・購読、エネルギー・安全性、不正防止の最小限の記録が残る場合があります。無料体験の重複利用防止に用いる Apple 識別子のハッシュと開始記録も含みます。これらは仮名化された識別子であり、必ずしも匿名ではありません。同じ Apple の識別情報で再登録した場合、対象となる支払い記録を再関連付けできますが、削除した会話をその復旧で戻すことはありません。別途送信したフィードバックやメールは個別の削除依頼が必要な場合があります。アカウント削除で Apple の購読は解約されません。"
+        ],
+        [
+          "端末内の保存と機密性",
+          "ログイン認証情報にはシステムの安全な保存領域を使い、設定とキャッシュを端末にも保存します。ログアウトまたはアカウント削除の成功後、対応するアプリのキャッシュを消去しますが、端末設定やバックアップに別のコピーが残る場合があります。HTTPS とアクセス制御を使用します。会話は他の利用者へ公開されませんが、クラウド・AI 処理や必要な許可済みアクセスがあるため、第三者が絶対にアクセスできないという保証ではありません。完全に安全な保存・通信方法はありません。パスワード、カード情報、自分や他人の不要な機微情報は送信しないでください。"
+        ],
+        [
+          "国外での処理と地域の権利",
+          "クラウド、AI、通知の提供者は居住国以外で処理する場合があります。DeepSeek は中華人民共和国で個人データを処理・保存すると説明しており、他の提供者は別地域で運営する場合があります。所在地の法律と例外に応じ、アクセス、訂正、削除、移行、制限、異議、同意撤回や、監督機関への苦情申立てを請求できる場合があります。処理場所と権利のご相談はお問い合わせください。必要に応じ相応の本人確認を行います。"
+        ],
+        [
+          "子ども、お問い合わせと変更",
+          "Solpally は、所在地で自ら利用に同意できず、必要な保護者の許可もない子ども向けではありません。任意の年齢欄は年齢確認システムではありません。必要な許可なく子どものデータが提供されたと思われる場合はご連絡ください。本ポリシーの処理は Solpally Labs が担当します。プライバシーに関するご要望は {email} へお送りください。取扱いが変わる際は本ポリシーと日付を更新し、必要に応じ改めて許可を求めます。"
+        ]
+      ],
+      "termsIntro": "本規約は{operator}が提供するSolpallyの利用について定めます。iOSアプリにはAppleの標準使用許諾契約も適用されます。",
+      "termsSections": [
+        [
+          "AIとの会話",
+          "キャラクターやその経験はAIを用いた創作であり、実在の人物ではありません。医療・法律・金融・緊急対応などの専門的な判断を回答に依存しないでください。"
+        ],
+        [
+          "アカウントと適切な利用",
+          "iOSアプリはAppleでサインインを利用します。Appleアカウントを安全に管理し、お住まいの地域でアプリに表示される年齢要件を満たしてください。違法行為、搾取、嫌がらせ、サービスや他者のデータへの侵害は禁止します。"
+        ],
+        [
+          "会話と利用可能性",
+          "同時に有効な会話相手はひとりです。相手を切り替えると元の会話は閉じますが、メッセージは削除されません。そのキャラクターが再び登場した際に続けられます。キャラクターの登場や回答は変動し、無停止の提供を保証するものではありません。"
+        ],
+        [
+          "エネルギーと購読",
+          "毎日のエネルギーや会員特典はアプリ内に表示します。会話でエネルギーを消費し、会話回数の目安は推定です。別途記載がない限り、未使用の毎日のエネルギーは繰り越されません。価格と請求期間はAppleの購入画面をご確認ください。 倍率は無料体験の1日分のエネルギーとの比較で、メッセージ数を保証するものではありません。実際の入力・出力トークンに応じて消費し、長いメッセージや文脈では多く使います。全プランで同じモデルとキャラクターを利用できます。"
+        ],
+        [
+          "更新・解約・返金",
+          "購読はAppleの購読設定で解約しない限り自動更新されます。請求と適用される返金申請はAppleが扱います。Solpallyのアカウント削除では購読は解約されません。対象となる購入はアプリから復元できます。"
+        ],
+        [
+          "コンテンツとプライバシー",
+          "共有する権利のある内容のみ送信してください。内容はプライバシーポリシーに従い、会話や関連機能のために処理します。他人の非公開情報を許可なく送信しないでください。"
+        ],
+        [
+          "変更とお問い合わせ",
+          "サービスと本規約を更新する場合があります。お住まいの地域で排除できない消費者の権利は妨げられません。ご質問は{email}までご連絡ください。"
+        ],
+        [
+          "コンテンツと知的財産",
+          "送信したコンテンツに対する既存の権利は利用者に残ります。利用者はサービス提供に必要な範囲で、当方およびサービス提供事業者による処理を許可します。所有権の移転ではありません。アプリのソフトウェア、ブランド、キャラクターの画像にはそれぞれの知的財産権が適用されます。AIの出力は他の出力と似る場合があり、正確性、独自性、著作権保護の対象となることは保証されません。"
+        ],
+        [
+          "変更、中断、消費者の権利",
+          "保守、安全対策、不正利用、技術上の問題への対応のため、サービスを変更または制限する場合があります。特定のキャラクターの恒久的な提供やAIの誤りのない応答は保証しません。強行法規による消費者保護や、法的に除外できない責任は本規約によって排除されません。重要な変更は規約の更新に反映し、適切な場合にはサービス内でもお知らせします。"
+        ]
+      ],
+      "updated": "更新日",
+      "operator": "運営者",
+      "appleEula": "Appleの標準使用許諾契約を読む"
+    }
+  }
+}

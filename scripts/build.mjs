@@ -5,9 +5,15 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (name) =>
   JSON.parse(await readFile(path.join(root, name), "utf8"));
-const [config, content, characters] = await Promise.all(
-  ["site.config.json", "content.json", "characters.json"].map(read),
+const [config, marketing, characters, legal] = await Promise.all(
+  ["site.config.json", "content.json", "characters.json", "legal.json"].map(read),
 );
+if (config.operatorName !== legal.operator || config.supportEmail !== legal.email || config.siteUrl !== legal.siteUrl)
+  throw new Error("Website legal identity must match the app legal source.");
+const content = Object.fromEntries(Object.entries(marketing).map(([locale, value]) => {
+  if (!legal.locales[locale]) throw new Error("Missing legal translation: " + locale);
+  return [locale, { ...value, ...legal.locales[locale] }];
+}));
 if (
   !config.operatorName ||
   !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.supportEmail)
@@ -36,6 +42,7 @@ const interpolate = (value) =>
       .replaceAll("{operator}", config.operatorName)
       .replaceAll("{email}", config.supportEmail),
   );
+const legalBody = (value) => interpolate(value).replace(/https:\/\/[^\s<>]+/g, (href) => `<a href="${href}" rel="noreferrer">${href}</a>`);
 const lines = (value) => escape(value).replaceAll("&lt;br&gt;", "<br>");
 const prefix = (locale) => (locale === "en" ? "" : "/" + locale);
 const link = (locale, page = "") =>
@@ -72,7 +79,8 @@ function documentPage(locale, page, t) {
   const title = t[page],
     intro = t[page + "Intro"],
     sections = t[page + "Sections"];
-  return `<main id="main" class="document wrap"><a class="text-link" href="${link(locale)}">${escape(t.back)}</a><div class="document-heading"><p class="eyebrow">Solpally Labs</p><h1>${escape(title)}</h1><p class="lead">${interpolate(intro)}</p><p class="document-date">${escape(t.updated)}: <time datetime="${escape(config.updatedAt)}">${escape(config.updatedAt)}</time> · ${escape(t.operator)}: ${escape(config.operatorName)}</p>${page === "support" ? `<a class="button primary" href="mailto:${escape(config.supportEmail)}">${escape(t.emailUs)}</a>` : ""}</div><div class="document-body">${sections.map(([title, body]) => `<section><h2>${escape(title)}</h2><p>${interpolate(body)}</p></section>`).join("")}${page === "terms" ? `<p><a class="text-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">${escape(t.appleEula)}</a></p>` : ""}${page === "support" ? `<div class="support-links"><a href="https://apps.apple.com/account/subscriptions">${escape(t.appleSubscriptions)}</a><a href="https://reportaproblem.apple.com/">${escape(t.appleRefund)}</a></div>` : ""}</div></main>`;
+  const updatedAt = page === "privacy" || page === "terms" ? legal.updatedAt : config.updatedAt;
+  return `<main id="main" class="document wrap"><a class="text-link" href="${link(locale)}">${escape(t.back)}</a><div class="document-heading"><p class="eyebrow">Solpally Labs</p><h1>${escape(title)}</h1><p class="lead">${interpolate(intro)}</p><p class="document-date">${escape(t.updated)}: <time datetime="${escape(updatedAt)}">${escape(updatedAt)}</time> · ${escape(t.operator)}: ${escape(config.operatorName)}</p>${page === "support" ? `<a class="button primary" href="mailto:${escape(config.supportEmail)}">${escape(t.emailUs)}</a>` : ""}</div><div class="document-body">${sections.map(([title, body]) => `<section><h2>${escape(title)}</h2><p>${legalBody(body)}</p></section>`).join("")}${page === "terms" ? `<p><a class="text-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">${escape(t.appleEula)}</a></p>` : ""}${page === "support" ? `<div class="support-links"><a href="https://apps.apple.com/account/subscriptions">${escape(t.appleSubscriptions)}</a><a href="https://reportaproblem.apple.com/">${escape(t.appleRefund)}</a></div>` : ""}</div></main>`;
 }
 function shell(locale, page, body, t) {
   const title = page ? `${t[page]} — Solpally` : `Solpally — ${t.title}`;
