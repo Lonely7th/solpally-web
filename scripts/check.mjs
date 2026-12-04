@@ -38,7 +38,26 @@ let count = 0;
 for (const file of result.files.filter((f) => f.endsWith(".html"))) {
   const html = await readFile(path.join(result.dist, file), "utf8");
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, file);
-  assert(!/<script\b/.test(html), "No browser script or tracker required");
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
+  for (const [, attrs, body] of scripts) {
+    assert.equal(
+      attrs.trim(),
+      'type="application/ld+json"',
+      "Only non-executable structured data is allowed",
+    );
+    assert(JSON.parse(body)["@graph"]);
+  }
+  const noindex = file === "404.html";
+  assert.equal(scripts.length, noindex ? 0 : 1, file);
+  assert.equal(
+    (html.match(/rel="canonical"/g) || []).length,
+    noindex ? 0 : 1,
+    file,
+  );
+  if (!noindex) {
+    assert(html.includes('name="twitter:card"'));
+    assert.equal((html.match(/rel="alternate" hreflang=/g) || []).length, 4);
+  }
   assert(!/\{(?:email|operator|count|page|pages)\}/.test(html), file);
   assert(
     html.includes("solpally@yeah.net") && html.includes("Solpally Labs"),
@@ -70,7 +89,12 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
     assert(html.includes(`datetime="${legal.updatedAt}"`));
   for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const href = m[1].replaceAll("&amp;", "&");
-    if (!href.startsWith("/") && !href.startsWith("#")) continue;
+    if (
+      !href.startsWith("/") &&
+      !href.startsWith("#") &&
+      !href.startsWith("https://solpally.com/")
+    )
+      continue;
     const full = href.startsWith("#")
       ? "https://solpally.com/" + file.replace(/(?:index)?\.html$/, "") + href
       : href;

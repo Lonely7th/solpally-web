@@ -1,4 +1,5 @@
 import { listPath, pageNumbers } from "./catalog.mjs";
+import { pageSeo, jsonLd } from "./seo.mjs";
 export const escape = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -32,7 +33,7 @@ export function renderer(config, content, characters, legal) {
   const characterHref = (l, c) => link(l, "characters/" + c.id);
   function card(l, c, priority = false, summary = false) {
     const t = content[l];
-    return `<a class="character-card" href="${characterHref(l, c)}" aria-label="${escape(format(t.detailsLink, { name: c.name }))}"><img src="${escape(c.image)}" alt="${escape(c.name)}" width="768" height="1152" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}><div class="pin-meta"><strong lang="${c.language}">${escape(c.name)}</strong><span>${escape(t.languageLabels[c.language])}</span>${summary ? `<p class="pin-description" lang="${c.language}">${escape(c.introduction)}</p>` : ""}</div></a>`;
+    return `<a class="character-card" href="${characterHref(l, c)}" ${summary ? 'target="_blank" rel="noopener noreferrer"' : ""} aria-label="${escape(format(t.detailsLink, { name: c.name }) + (summary ? " (" + t.newTab + ")" : ""))}"><img src="${escape(c.image)}" alt="${escape(c.name)}" width="768" height="1152" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}><div class="pin-meta"><strong lang="${c.language}">${escape(c.name)}</strong><span>${escape(t.languageLabels[c.language])}</span>${summary ? `<p class="pin-description" lang="${c.language}">${escape(c.introduction)}</p>` : ""}</div></a>`;
   }
   function header(l, p) {
     const t = content[l];
@@ -41,7 +42,7 @@ export function renderer(config, content, characters, legal) {
   }
   function footer(l) {
     const t = content[l];
-    return `<footer class="footer wrap"><div class="footer-top"><a class="brand" href="${link(l)}">Solpally</a><p>${escape(t.footer)}</p><nav aria-label="Footer"><a href="${link(l, "characters")}">${escape(t.navCharacters)}</a><a href="${link(l, "privacy")}">${escape(t.privacy)}</a><a href="${link(l, "terms")}">${escape(t.terms)}</a><a href="${link(l, "support")}">${escape(t.support)}</a><a href="mailto:${escape(config.supportEmail)}">${escape(config.supportEmail)}</a></nav></div><p class="disclosure">${escape(t.disclosure)}</p><small>© ${new Date(config.updatedAt).getUTCFullYear()} ${escape(config.operatorName)}</small></footer>`;
+    return `<footer class="footer wrap"><div class="footer-top"><a class="brand" href="${link(l)}">Solpally</a><p>${escape(t.footer)}</p><nav aria-label="Footer"><a href="${link(l, "characters")}">${escape(t.navCharacters)}</a><a href="${link(l, "privacy")}">${escape(t.privacy)}</a><a href="${link(l, "terms")}">${escape(t.terms)}</a><a href="${link(l, "support")}">${escape(t.support)}</a><a href="${link(l, "sitemap")}">${escape(t.siteMapTitle)}</a><a href="mailto:${escape(config.supportEmail)}">${escape(config.supportEmail)}</a></nav></div><p class="disclosure">${escape(t.disclosure)}</p><small>© ${new Date(config.updatedAt).getUTCFullYear()} ${escape(config.operatorName)}</small></footer>`;
   }
   function getApp(l) {
     const t = content[l];
@@ -124,12 +125,67 @@ export function renderer(config, content, characters, legal) {
       date = p === "support" ? config.updatedAt : legal.updatedAt;
     return `<main id="main"><article class="document wrap"><a class="text-link" href="${link(l)}">← ${escape(t.back)}</a><header class="document-heading"><p class="eyebrow">Solpally Labs</p><h1>${escape(t[p])}</h1><p class="lead">${escape(interpolate(t[p + "Intro"]))}</p><p class="small-note">${escape(t.updated)}: <time datetime="${escape(date)}">${escape(date)}</time> · ${escape(t.operator)}: ${escape(config.operatorName)}</p>${p === "support" ? `<a class="button secondary" href="mailto:${escape(config.supportEmail)}">${escape(t.emailUs)} ↗</a>` : ""}</header><div class="document-body">${t[p + "Sections"].map(([title, body]) => `<section><h2>${escape(title)}</h2><p>${legalBody(body)}</p></section>`).join("")}${p === "terms" ? `<p><a class="text-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">${escape(t.appleEula)}</a></p>` : ""}${p === "support" ? `<div class="support-links"><a href="https://apps.apple.com/account/subscriptions">${escape(t.appleSubscriptions)}</a><a href="https://reportaproblem.apple.com/">${escape(t.appleRefund)}</a></div>` : ""}</div></article>${getApp(l)}</main>`;
   }
+  function sitemapPage(l, totalPages) {
+    const t = content[l];
+    return `<main id="main"><article class="document wrap"><p class="eyebrow">Solpally</p><h1>${escape(t.siteMapTitle)}</h1><p class="lead">${escape(t.siteMapIntro)}</p><div class="document-body"><section><h2>${escape(t.siteMapPages)}</h2><ul class="sitemap-links">${[
+      ["", t.home],
+      ["characters", t.navCharacters],
+      ["support", t.support],
+      ["privacy", t.privacy],
+      ["terms", t.terms],
+    ]
+      .map(
+        ([p, name]) => `<li><a href="${link(l, p)}">${escape(name)}</a></li>`,
+      )
+      .join(
+        "",
+      )}</ul></section><section><h2>${escape(t.siteMapPagination)}</h2><ul class="sitemap-links">${Array.from({ length: totalPages }, (_, i) => `<li><a href="${link(l, listPath(i + 1))}">${escape(format(t.pageNumber, { page: i + 1 }))}</a></li>`).join("")}</ul></section><section><h2>${escape(t.siteMapCharacters)}</h2><ul class="sitemap-links">${characters.map((c) => `<li><a lang="${c.language}" href="${characterHref(l, c)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(c.name + " (" + t.newTab + ")")}">${escape(c.name)}</a></li>`).join("")}</ul></section></div></article>${getApp(l)}</main>`;
+  }
   function shell(l, p, body, { title, description, noindex = false } = {}) {
     const t = content[l],
-      canonical = new URL(link(l, p), config.siteUrl).href;
-    title = title || `Solpally — ${t.title}`;
-    description = description || t.description;
-    return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(description)}">${noindex ? '<meta name="robots" content="noindex">' : ""}<link rel="canonical" href="${canonical}">${locales.map((code) => `<link rel="alternate" hreflang="${code}" href="${new URL(link(code, p), config.siteUrl).href}">`).join("")}<link rel="alternate" hreflang="x-default" href="${new URL(link("en", p), config.siteUrl).href}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${new URL("/assets/brand-moon.webp", config.siteUrl).href}"><meta name="theme-color" content="#fbfbf9"><link rel="icon" href="/assets/solpally-icon.png"><link rel="stylesheet" href="/styles.css"></head><body>${header(l, p)}${body}${footer(l)}</body></html>`;
+      seo = pageSeo({
+        config,
+        content,
+        characters,
+        locale: l,
+        path: p,
+        title,
+        description,
+        noindex,
+      });
+    const verification = [
+      ["google-site-verification", config.seo?.googleSiteVerification],
+      ["msvalidate.01", config.seo?.bingSiteVerification],
+    ]
+      .filter(([, value]) => value)
+      .map(
+        ([name, value]) => `<meta name="${name}" content="${escape(value)}">`,
+      )
+      .join("");
+    const breadcrumb = seo.breadcrumbs.length
+      ? `<nav class="breadcrumbs wrap" aria-label="${escape(t.breadcrumbs)}"><ol>${seo.breadcrumbs.map((b, i) => `<li>${i === seo.breadcrumbs.length - 1 ? `<span aria-current="page">${escape(b.name)}</span>` : `<a href="${escape(b.url)}">${escape(b.name)}</a>`}</li>`).join("")}</ol></nav>`
+      : "";
+    const canonicals = noindex
+      ? ""
+      : `<link rel="canonical" href="${escape(seo.canonical)}">${seo.alternates.map((a) => `<link rel="alternate" hreflang="${a.language}" href="${escape(a.url)}">`).join("")}`;
+    return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(seo.title)}</title><meta name="description" content="${escape(seo.description)}"><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}">${canonicals}${verification}<meta property="og:type" content="website"><meta property="og:site_name" content="Solpally"><meta property="og:title" content="${escape(seo.title)}"><meta property="og:description" content="${escape(seo.description)}">${noindex ? "" : `<meta property="og:url" content="${escape(seo.canonical)}">`}<meta property="og:locale" content="${seo.ogLocale}">${locales
+      .filter((code) => code !== l)
+      .map(
+        (code) =>
+          `<meta property="og:locale:alternate" content="${{ en: "en_US", "zh-Hant": "zh_TW", ja: "ja_JP" }[code]}">`,
+      )
+      .join(
+        "",
+      )}<meta property="og:image" content="${escape(seo.image.url)}"><meta property="og:image:width" content="${seo.image.width}"><meta property="og:image:height" content="${seo.image.height}"><meta property="og:image:alt" content="${escape(seo.image.alt)}"><meta name="twitter:card" content="${seo.twitterCard}"><meta name="twitter:title" content="${escape(seo.title)}"><meta name="twitter:description" content="${escape(seo.description)}"><meta name="twitter:image" content="${escape(seo.image.url)}"><meta name="twitter:image:alt" content="${escape(seo.image.alt)}"><meta name="theme-color" content="#fbfbf9"><link rel="icon" href="/assets/solpally-icon.png" sizes="128x128" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/styles.css">${seo.graph ? `<script type="application/ld+json">${jsonLd(seo.graph)}</script>` : ""}</head><body>${header(l, p)}${breadcrumb}${body}${footer(l)}</body></html>`;
   }
-  return { home, catalog, profile, documentPage, shell, link, getApp };
+  return {
+    home,
+    catalog,
+    profile,
+    documentPage,
+    shell,
+    link,
+    getApp,
+    sitemapPage,
+  };
 }

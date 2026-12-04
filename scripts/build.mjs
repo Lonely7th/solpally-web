@@ -5,6 +5,7 @@ import QRCode from "qrcode";
 import { validateCatalog, paginate, listPath, LANGUAGES } from "./catalog.mjs";
 import { renderer, escape } from "./site.mjs";
 import { syncCharacters } from "./sync-characters.mjs";
+import { sitemapXml } from "./seo.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (name) =>
   JSON.parse(await readFile(path.join(root, name), "utf8"));
@@ -44,6 +45,12 @@ export async function buildSite({
   }
   if (!Number.isInteger(config.characterTarget) || config.characterTarget < 1)
     throw Error("Invalid target character count");
+  for (const value of [config.updatedAt, legal.updatedAt])
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value)))
+      throw Error("Invalid content update date");
+  for (const key of ["googleSiteVerification", "bingSiteVerification"])
+    if (config.seo?.[key] !== undefined && typeof config.seo[key] !== "string")
+      throw Error("Invalid site verification value");
   const characters = validateCatalog(catalogOverride || pkg),
     groups = paginate(characters, config.charactersPerPage);
   const content = Object.fromEntries(
@@ -87,7 +94,13 @@ export async function buildSite({
   const page = async (l, p, body, meta) => {
     const file = (l === "en" ? "" : l + "/") + (p ? p + ".html" : "index.html");
     await put(file, r.shell(l, p, body, meta));
-    urls.push(new URL(r.link(l, p), config.siteUrl).href);
+    urls.push({
+      locale: l,
+      path: p,
+      lastmod: ["privacy", "terms"].includes(p)
+        ? legal.updatedAt
+        : config.updatedAt,
+    });
   };
   for (const l of LANGUAGES) {
     const t = content[l];
@@ -97,6 +110,10 @@ export async function buildSite({
         title: t[p] + " — Solpally",
         description: t[p + "Intro"].replace("{operator}", config.operatorName),
       });
+    await page(l, "sitemap", r.sitemapPage(l, groups.length), {
+      title: t.siteMapTitle + " — Solpally",
+      description: t.siteMapIntro,
+    });
     for (const [i, items] of groups.entries())
       await page(
         l,
@@ -104,7 +121,8 @@ export async function buildSite({
         r.catalog(l, items, i + 1, groups.length),
         {
           title: `${t.navCharacters} · ${i + 1} — Solpally`,
-          description: t.browseIntro,
+          description:
+            t.browseIntro + " " + t.pageNumber.replace("{page}", i + 1),
         },
       );
     for (const [i, c] of characters.entries())
@@ -120,19 +138,17 @@ export async function buildSite({
       "en",
       "",
       `<main id="main"><section class="not-found wrap"><p class="eyebrow">404</p><h1>${escape(t.notFound)}</h1><p>${escape(t.notFoundBody)}</p><a class="button secondary" href="/">${escape(t.back)}</a></section>${r.getApp("en")}</main>`,
-      { noindex: true },
+      {
+        noindex: true,
+        title: t.notFound + " — Solpally",
+        description: t.notFoundBody,
+      },
     ),
   );
   for (let i = 0; i < urls.length; i += 1000)
     await put(
       `sitemap-${Math.floor(i / 1000) + 1}.xml`,
-      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls
-        .slice(i, i + 1000)
-        .map(
-          (u) =>
-            `<url><loc>${escape(u)}</loc><lastmod>${config.updatedAt}</lastmod></url>`,
-        )
-        .join("")}</urlset>`,
+      sitemapXml(urls.slice(i, i + 1000), config, characters),
     );
   await put(
     "sitemap.xml",
@@ -140,7 +156,7 @@ export async function buildSite({
   );
   await put(
     "robots.txt",
-    `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${new URL("/sitemap.xml", config.siteUrl)}\n`,
+    `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /.generated-files.json\nSitemap: ${new URL("/sitemap.xml", config.siteUrl)}\n`,
   );
   // Remove only previously recorded generated files, never arbitrary directories.
   for (const file of previous) {

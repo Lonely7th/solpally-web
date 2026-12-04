@@ -714,6 +714,50 @@ p {
 .profile {
   padding-block: 48px;
 }
+.breadcrumbs {
+  padding-block: 18px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.breadcrumbs ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.breadcrumbs li {
+  overflow-wrap: anywhere;
+}
+.breadcrumbs li + li:before {
+  content: "/";
+  margin-right: 14px;
+  color: #91918c;
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.breadcrumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sitemap-links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 8px 24px;
+}
+.sitemap-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
 .back-link {
   margin-bottom: 32px;
 }

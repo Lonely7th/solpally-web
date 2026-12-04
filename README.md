@@ -92,7 +92,21 @@ python scripts/sync_legal_content.py --web-root D:/workspace/solpally-web --chec
 
 提交两个仓库并部署网站。构建校验主体、邮箱及域名一致；协议日期使用法律源日期。本次视觉与角色目录改版未修改法律正文。
 
-## Vercel
+## 站点地图与 SEO
+
+- XML 入口：`https://solpally.com/sitemap.xml`，为 sitemap index，按每千个页面拆分。覆盖三种语言的首页、角色分页、公开角色详情、协议、支持和 HTML 导览；不包含 404、管理入口或未发布角色。
+- XML 为每个页面提供相互对应的 `hreflang`（含自身与 `x-default`），人物详情包含公开立绘的图片网址。普通页面日期来自 `site.config.json.updatedAt`，协议来自 `legal.json.updatedAt`；日期表示内容更新，不在每次构建时自动改成今天。
+- HTML 导览：`/sitemap`、`/zh-Hant/sitemap`、`/ja/sitemap`，页脚均有入口，包含真实分页与全部公开人物链接。
+- 分页各有自身 canonical；不把后续分页指向第一页。每页有标题、描述、Open Graph、Twitter Card 和语言版本。首页分享图为 1200×630，人物分享使用对应头像。
+- 内嵌 JSON-LD 是不可执行的数据，不加入浏览器业务脚本。提供 Organization、WebSite、WebPage／CollectionPage、目录 ItemList 和可见面包屑 BreadcrumbList。不把虚构角色标为真人，不伪造评分、价格或已上架状态。
+- 404 不设置首页 canonical，不列入 sitemap，明确 `noindex,follow`。站点地图是发现入口，不保证收录、排名或富媒体结果。
+- 角色目录卡片以 `target="_blank"` 新标签页打开，配合 `noopener noreferrer`；分页和返回目录仍在当前页。浏览器设置可能决定以标签页或独立窗口呈现。
+
+正式域名部署后，可在 Google Search Console 与 Bing Webmaster Tools 验证域名并提交 `https://solpally.com/sitemap.xml`。若使用 HTML 验证，把平台提供的**公开验证值**填入 `site.config.json.seo.googleSiteVerification` 或 `bingSiteVerification` 后部署；未填写时不会输出空验证标签。现有域名的 DNS 验证也可继续使用。这一步需使用网站所有者账号，本代码不会自动注册或提交。
+
+实现依据：[Google 多语言版本](https://developers.google.com/search/docs/specialty/international/localized-versions)、[分页规范](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)、[站点地图](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。
+
+## Vercel 部署
 
 导入 `Lonely7th/solpally-web`，根目录为仓库根，Framework 选 **Other**，Node.js 22+。`vercel.json` 已设置构建命令 `npm run build` 和输出目录 `dist`。无需环境变量。
 

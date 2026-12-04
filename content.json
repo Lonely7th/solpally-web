@@ -122,7 +122,15 @@
     "skip": "Skip to content",
     "privacyQuote": "“I don’t need answers tonight. I just want someone to listen.”",
     "privacyReply": "“Okay. We don’t have to solve anything right now. I’m listening.”",
-    "exampleNote": "Illustrative conversation"
+    "exampleNote": "Illustrative conversation",
+    "newTab": "opens in a new tab",
+    "siteMapTitle": "Sitemap",
+    "siteMapIntro": "Find your way around Solpally, from characters to support and privacy.",
+    "siteMapPages": "Explore Solpally",
+    "siteMapCharacters": "All characters",
+    "siteMapPagination": "Browse character pages",
+    "breadcrumbs": "Breadcrumb",
+    "pageNumber": "Page {page}"
   },
   "zh-Hant": {
     "language": "繁體中文",
@@ -247,7 +255,15 @@
     "skip": "跳至主要內容",
     "privacyQuote": "「今晚不想找答案，只想有人聽我說。」",
     "privacyReply": "「好，今晚先不急著解決。我在聽。」",
-    "exampleNote": "對話示意"
+    "exampleNote": "對話示意",
+    "newTab": "在新分頁開啟",
+    "siteMapTitle": "網站導覽",
+    "siteMapIntro": "從角色介紹到使用支援與隱私說明，找到你想了解的內容。",
+    "siteMapPages": "探索 Solpally",
+    "siteMapCharacters": "所有角色",
+    "siteMapPagination": "角色目錄分頁",
+    "breadcrumbs": "導覽路徑",
+    "pageNumber": "第 {page} 頁"
   },
   "ja": {
     "language": "日本語",
@@ -372,6 +388,14 @@
     "skip": "本文へ移動",
     "privacyQuote": "「今夜は答えがほしいんじゃなくて、ただ聞いてほしい。」",
     "privacyReply": "「はい。今は解決しようとせずに、聞きます。」",
-    "exampleNote": "会話のイメージ"
+    "exampleNote": "会話のイメージ",
+    "newTab": "新しいタブで開きます",
+    "siteMapTitle": "サイトマップ",
+    "siteMapIntro": "キャラクター紹介からサポート、プライバシーまで。お探しのページへ。",
+    "siteMapPages": "Solpallyを知る",
+    "siteMapCharacters": "すべてのキャラクター",
+    "siteMapPagination": "キャラクター一覧のページ",
+    "breadcrumbs": "パンくずリスト",
+    "pageNumber": "{page}ページ目"
   }
 }

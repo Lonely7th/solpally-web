@@ -98,7 +98,7 @@ test("coming soon, live App Store links and QR, and switching back removes QR", 
 test("empty catalog has a real empty state and no made-up profiles", async () => {
   const dir = path.join(base, "empty");
   const r = await buildSite({ outputDir: dir, catalogOverride: fixture(0) });
-  assert.equal(r.pages, 15);
+  assert.equal(r.pages, 18);
   const html = await read(dir, "characters.html");
   assert(!html.includes('class="pagination"'));
   assert(!html.includes('class="character-card"'));
