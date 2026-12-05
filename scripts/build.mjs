@@ -6,6 +6,7 @@ import { validateCatalog, paginate, listPath, LANGUAGES } from "./catalog.mjs";
 import { renderer, escape } from "./site.mjs";
 import { syncCharacters } from "./sync-characters.mjs";
 import { sitemapXml } from "./seo.mjs";
+import { adminPage } from "./admin.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (name) =>
   JSON.parse(await readFile(path.join(root, name), "utf8"));
@@ -82,6 +83,13 @@ export async function buildSite({
     outputs.push(file);
   };
   await cp(path.join(root, "public"), dist, { recursive: true });
+  for (const [file, title] of [
+    ["admin.html", "管理员登录"],
+    ["admin/overview.html", "数据概览"],
+    ["admin/users.html", "用户管理"],
+    ["admin/user-detail.html", "用户详情"],
+  ])
+    await put(file, adminPage(title));
   if (config.appStoreUrl)
     await put(
       "assets/app-store-qr.svg",

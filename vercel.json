@@ -5,7 +5,25 @@
   "framework": null,
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/admin-api/:path*",
+      "destination": "https://open.aibusgo.com:8467/v1/admin/:path*"
+    },
+    {
+      "source": "/admin/users/:id([a-f0-9-]{36})",
+      "destination": "/admin/user-detail"
+    }
+  ],
   "headers": [
+    {
+      "source": "/admin:rest(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
