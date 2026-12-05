@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, cp, unlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import QRCode from "qrcode";
-import { validateCatalog, paginate, listPath, LANGUAGES } from "./catalog.mjs";
+import { selectShowcase, LANGUAGES } from "./catalog.mjs";
 import { renderer, escape } from "./site.mjs";
 import { syncCharacters } from "./sync-characters.mjs";
 import { sitemapXml } from "./seo.mjs";
@@ -44,16 +44,16 @@ export async function buildSite({
     )
       throw Error("Invalid Apple App Store URL");
   }
-  if (!Number.isInteger(config.characterTarget) || config.characterTarget < 1)
-    throw Error("Invalid target character count");
   for (const value of [config.updatedAt, legal.updatedAt])
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value)))
       throw Error("Invalid content update date");
   for (const key of ["googleSiteVerification", "bingSiteVerification"])
     if (config.seo?.[key] !== undefined && typeof config.seo[key] !== "string")
       throw Error("Invalid site verification value");
-  const characters = validateCatalog(catalogOverride || pkg),
-    groups = paginate(characters, config.charactersPerPage);
+  const characters = selectShowcase(
+    catalogOverride || pkg,
+    config.showcaseCharacterIds,
+  );
   const content = Object.fromEntries(
     LANGUAGES.map((l) => {
       if (!marketing[l] || !legal.locales[l])
@@ -118,23 +118,16 @@ export async function buildSite({
         title: t[p] + " — Solpally",
         description: t[p + "Intro"].replace("{operator}", config.operatorName),
       });
-    await page(l, "sitemap", r.sitemapPage(l, groups.length), {
+    await page(l, "sitemap", r.sitemapPage(l), {
       title: t.siteMapTitle + " — Solpally",
       description: t.siteMapIntro,
     });
-    for (const [i, items] of groups.entries())
-      await page(
-        l,
-        listPath(i + 1),
-        r.catalog(l, items, i + 1, groups.length),
-        {
-          title: `${t.navCharacters} · ${i + 1} — Solpally`,
-          description:
-            t.browseIntro + " " + t.pageNumber.replace("{page}", i + 1),
-        },
-      );
-    for (const [i, c] of characters.entries())
-      await page(l, "characters/" + c.id, r.profile(l, c, i), {
+    await page(l, "characters", r.catalog(l), {
+      title: `${t.navCharacters} — Solpally`,
+      description: t.browseIntro,
+    });
+    for (const c of characters)
+      await page(l, "characters/" + c.id, r.profile(l, c), {
         title: c.name + " — Solpally",
         description: c.introduction,
       });
@@ -183,9 +176,9 @@ export async function buildSite({
     JSON.stringify(outputs),
   );
   console.log(
-    `Built ${urls.length} localized pages (${characters.length} characters, ${config.charactersPerPage} per page).`,
+    `Built ${urls.length} localized pages (${characters.length} showcased characters).`,
   );
-  return { dist, characters, groups, pages: urls.length, files: outputs };
+  return { dist, characters, pages: urls.length, files: outputs };
 }
 if (
   process.argv[1] &&

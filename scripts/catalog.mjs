@@ -41,18 +41,17 @@ export function validateCatalog(value) {
   }
   return [...value.items].sort((a, b) => a.id.localeCompare(b.id, "en"));
 }
-export function paginate(items, pageSize) {
-  if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 100)
-    throw Error("Invalid page size");
-  return Array.from(
-    { length: Math.max(1, Math.ceil(items.length / pageSize)) },
-    (_, i) => items.slice(i * pageSize, (i + 1) * pageSize),
-  );
-}
-export const listPath = (page) =>
-  page === 1 ? "characters" : `characters/page/${page}`;
-export function pageNumbers(page, count) {
-  return [...new Set([1, count, page - 1, page, page + 1])]
-    .filter((n) => n >= 1 && n <= count)
-    .sort((a, b) => a - b);
+export function selectShowcase(catalog, ids) {
+  const characters = validateCatalog(catalog);
+  if (
+    !Array.isArray(ids) ||
+    ids.length > 10 ||
+    new Set(ids).size !== ids.length
+  )
+    throw Error("Showcase must contain at most ten unique character IDs");
+  return ids.map((id) => {
+    const character = characters.find((c) => c.id === id);
+    if (!character) throw Error("Missing showcased character: " + id);
+    return character;
+  });
 }

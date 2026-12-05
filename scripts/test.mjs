@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { validateCatalog, paginate, pageNumbers } from "./catalog.mjs";
+import { validateCatalog, selectShowcase } from "./catalog.mjs";
 import { buildSite } from "./build.mjs";
 import { syncCharacters } from "./sync-characters.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -21,25 +21,19 @@ const fixture = (n) => ({
   })),
 });
 const read = (dir, file) => readFile(path.join(dir, file), "utf8");
-test("pagination is stable, ten per page and supports zero, boundaries and 1,001 roles", () => {
-  for (const [n, lengths] of [
-    [0, [0]],
-    [1, [1]],
-    [10, [10]],
-    [11, [10, 1]],
-    [20, [10, 10]],
-  ])
-    assert.deepEqual(
-      paginate(fixture(n).items, 10).map((x) => x.length),
-      lengths,
-    );
-  const roles = validateCatalog(fixture(1001));
-  const pages = paginate(roles, 10);
-  assert.equal(pages.length, 101);
-  assert.equal(pages.at(-1).length, 1);
-  assert.equal(new Set(pages.flat().map((x) => x.id)).size, 1001);
-  assert.deepEqual(pageNumbers(50, 101), [1, 49, 50, 51, 101]);
-  assert.throws(() => paginate([], 0));
+test("the curated showcase stays fixed when the source catalog grows", () => {
+  const source = fixture(1001);
+  const ids = [...source.items.slice(0, 9), source.items.at(-1)].map(
+    (c) => c.id,
+  );
+  assert.deepEqual(
+    selectShowcase(source, ids).map((c) => c.id),
+    ids,
+  );
+  assert.equal(selectShowcase(source, ids).length, 10);
+  assert.throws(() => selectShowcase(source, [...ids, source.items[9].id]));
+  assert.throws(() => selectShowcase(source, [ids[0], ids[0]]));
+  assert.throws(() => selectShowcase(source, ["missing-role"]));
   assert.throws(() =>
     validateCatalog({
       schemaVersion: 1,
@@ -47,28 +41,62 @@ test("pagination is stable, ten per page and supports zero, boundaries and 1,001
     }),
   );
 });
-test("1,001 profiles build with bounded listing HTML, segmented sitemaps, then retired pages disappear", async () => {
+
+test("only ten selected profiles are built, and obsolete pagination is removed", async () => {
   const dir = path.join(base, "catalog");
-  const r = await buildSite({ outputDir: dir, catalogOverride: fixture(1001) });
-  assert.equal(r.groups.length, 101);
-  const listing = await read(dir, "characters.html");
-  assert.equal((listing.match(/class="character-card"/g) || []).length, 10);
-  assert(listing.includes('rel="next" href="/characters/page/2"'));
-  assert(!listing.includes("Fixture 1000"));
-  const last = await read(dir, "ja/characters/page/101.html");
-  assert.equal((last.match(/class="character-card"/g) || []).length, 1);
-  assert(!last.includes('rel="next"'));
-  assert(last.includes('rel="prev"'));
-  const detail = await read(dir, "zh-Hant/characters/fixture-1000.html");
-  assert(detail.includes('href="/zh-Hant/characters/page/101"'));
-  assert((await read(dir, "sitemap.xml")).includes("sitemap-4.xml"));
+  const source = fixture(1001);
+  const ids = source.items.slice(0, 10).map((c) => c.id);
+  const r = await buildSite({
+    outputDir: dir,
+    catalogOverride: source,
+    configOverrides: { showcaseCharacterIds: ids },
+  });
+  assert.equal(r.characters.length, 10);
+  assert.equal(r.pages, 48);
+  for (const locale of ["", "zh-Hant/", "ja/"]) {
+    const listing = await read(dir, locale + "characters.html");
+    assert.equal((listing.match(/class="character-card"/g) || []).length, 10);
+    assert(!listing.includes('class="pagination"'));
+    assert(!listing.includes('class="catalog-toolbar"'));
+    assert(!listing.includes("characters/page/"));
+    assert(listing.includes('class="showcase-cta"'));
+    assert(listing.includes('href="#get-app"'));
+    await assert.rejects(
+      access(path.join(dir, locale + "characters/page/2.html")),
+    );
+    await assert.rejects(
+      access(path.join(dir, locale + "characters/fixture-1000.html")),
+    );
+    const detail = await read(dir, locale + "characters/fixture-0009.html");
+    assert(detail.includes(`href="/${locale}characters"`));
+    const map = await read(dir, locale + "sitemap.html");
+    assert(!map.includes("characters/page/"));
+  }
+  assert(!(await read(dir, "sitemap-1.xml")).includes("fixture-1000"));
+  // Simulate a previously generated paginated release and check safe retirement.
+  await mkdir(path.join(dir, "characters/page"), { recursive: true });
+  await writeFile(
+    path.join(dir, "characters/page/2.html"),
+    "old generated page",
+  );
+  await writeFile(path.join(dir, "sitemap-4.xml"), "old generated shard");
+  const manifest = JSON.parse(await read(dir, ".generated-files.json"));
+  await writeFile(
+    path.join(dir, ".generated-files.json"),
+    JSON.stringify([...manifest, "characters/page/2.html", "sitemap-4.xml"]),
+  );
   await writeFile(path.join(dir, "keep.txt"), "not generated");
-  await buildSite({ outputDir: dir, catalogOverride: fixture(1) });
-  await assert.rejects(access(path.join(dir, "characters/page/101.html")));
-  await assert.rejects(access(path.join(dir, "characters/fixture-1000.html")));
+  await buildSite({
+    outputDir: dir,
+    catalogOverride: fixture(1),
+    configOverrides: { showcaseCharacterIds: [ids[0]] },
+  });
+  await assert.rejects(access(path.join(dir, "characters/page/2.html")));
+  await assert.rejects(access(path.join(dir, "characters/fixture-0009.html")));
   await assert.rejects(access(path.join(dir, "sitemap-4.xml")));
   assert.equal(await read(dir, "keep.txt"), "not generated");
 });
+
 test("coming soon, live App Store links and QR, and switching back removes QR", async () => {
   const dir = path.join(base, "download");
   await buildSite({ outputDir: dir, configOverrides: { appStoreUrl: "" } });
@@ -97,7 +125,11 @@ test("coming soon, live App Store links and QR, and switching back removes QR", 
 });
 test("empty catalog has a real empty state and no made-up profiles", async () => {
   const dir = path.join(base, "empty");
-  const r = await buildSite({ outputDir: dir, catalogOverride: fixture(0) });
+  const r = await buildSite({
+    outputDir: dir,
+    catalogOverride: fixture(0),
+    configOverrides: { showcaseCharacterIds: [] },
+  });
   assert.equal(r.pages, 18);
   const html = await read(dir, "characters.html");
   assert(!html.includes('class="pagination"'));

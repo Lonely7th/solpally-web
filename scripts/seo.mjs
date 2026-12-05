@@ -30,10 +30,9 @@ export function pageSeo({
   const canonical = absolute(config, locale, path);
   title = plainText(title || `Solpally — ${t.title}`);
   description = plainText(description || t.description);
-  const role =
-    path.startsWith("characters/") && !path.startsWith("characters/page/")
-      ? characters.find((c) => path === "characters/" + c.id)
-      : null;
+  const role = path.startsWith("characters/")
+    ? characters.find((c) => path === "characters/" + c.id)
+    : null;
   const image = {
     url: new URL(
       role ? role.avatar : "/assets/social-preview.jpg",
@@ -56,11 +55,6 @@ export function pageSeo({
       url: absolute(config, locale, "characters"),
     });
     if (role) breadcrumbs.push({ name: role.name, url: canonical });
-    else if (path.startsWith("characters/page/"))
-      breadcrumbs.push({
-        name: t.pageNumber.replace("{page}", path.split("/").at(-1)),
-        url: canonical,
-      });
   } else if (path && !noindex)
     breadcrumbs.push({
       name: path === "sitemap" ? t.siteMapTitle : t[path] || title,
@@ -89,10 +83,7 @@ export function pageSeo({
       publisher: { "@id": root + "#organization" },
     },
     {
-      "@type":
-        path === "characters" || path.startsWith("characters/page/")
-          ? "CollectionPage"
-          : "WebPage",
+      "@type": path === "characters" ? "CollectionPage" : "WebPage",
       "@id": canonical + "#webpage",
       url: canonical,
       name: title,
@@ -132,12 +123,8 @@ export function pageSeo({
         item: b.url,
       })),
     });
-  if (path === "characters" || path.startsWith("characters/page/")) {
-    const n = path === "characters" ? 1 : Number(path.split("/").at(-1)),
-      items = characters.slice(
-        (n - 1) * config.charactersPerPage,
-        n * config.charactersPerPage,
-      );
+  if (path === "characters") {
+    const items = characters;
     graph[2].mainEntity = { "@id": canonical + "#characters" };
     graph.push({
       "@type": "ItemList",

@@ -1,4 +1,3 @@
-import { listPath, pageNumbers } from "./catalog.mjs";
 import { pageSeo, jsonLd } from "./seo.mjs";
 export const escape = (value) =>
   String(value ?? "").replace(
@@ -20,10 +19,6 @@ export function renderer(config, content, characters, legal) {
   const lines = (s) => escape(s).replaceAll("&lt;br&gt;", "<br>");
   const interpolate = (s) =>
     format(s, { operator: config.operatorName, email: config.supportEmail });
-  const count = (t) =>
-    format(t.countLabel, {
-      count: new Intl.NumberFormat("en").format(characters.length),
-    });
   const featured = (config.featuredCharacterIds || [])
     .map((id) => characters.find((c) => c.id === id))
     .filter(Boolean);
@@ -56,7 +51,7 @@ export function renderer(config, content, characters, legal) {
     return `<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow">${escape(t.eyebrow)}</p><h1>${lines(t.hero)}</h1><p class="lead">${escape(t.intro)}</p><div class="actions">${cta(t)}<a class="text-link" href="${link(l, "characters")}">${escape(t.explore)} <span aria-hidden="true">→</span></a></div><p class="small-note">${escape(t.aiNotice)}</p></div><div class="hero-pins">${hero.map((c, i) => `<div class="hero-pin pin-${i}">${card(l, c, i === 0)}</div>`).join("")}${!hero.length ? '<img src="/assets/brand-moon.webp" alt="" width="512" height="512">' : ""}</div></section>
  <section class="feature wrap" id="privacy"><div class="conversation-sample"><p class="sample-label">${escape(t.exampleNote)}</p><blockquote class="bubble user">${escape(t.privacyQuote)}</blockquote>${person ? `<div class="sample-person"><img src="${escape(person.avatar)}" alt="" width="40" height="40"><span lang="${person.language}">${escape(person.name)}</span></div>` : ""}<blockquote class="bubble friend">${escape(t.privacyReply)}</blockquote><span class="sample-end" aria-hidden="true">•••</span></div><div class="feature-copy"><p class="eyebrow">01 / Solpally</p><h2>${escape(t.privacyTitle)}</h2><p>${escape(t.privacyBody)}</p><a class="text-link" href="${link(l, "privacy")}">${escape(t.privacyLink)} →</a><p class="small-note">${escape(t.privacyNote)}</p></div></section>
  <section class="feature reverse wrap" id="experience"><div class="one-visual">${person ? `<img src="${escape(person.image)}" alt="${escape(person.name)}" width="768" height="1152" loading="lazy"><span class="one-name" lang="${person.language}">${escape(person.name)}</span>` : ""}<span class="one-number" aria-hidden="true">1:1</span></div><div class="feature-copy"><p class="eyebrow">02 / Solpally</p><h2>${lines(t.oneTitle)}</h2><p>${escape(t.oneBody)}</p><p class="small-note">${escape(t.oneNote)}</p>${cta(t)}</div></section>
- <section class="characters-section wrap" id="characters"><div class="section-heading"><div><p class="eyebrow">03 / Solpally</p><h2>${lines(t.characters)}</h2></div><div><p>${escape(t.characterIntro)}</p><a class="text-link" href="${link(l, "characters")}">${escape(t.allCharacters)} →</a></div></div><div class="character-grid home-grid">${selection.map((c) => card(l, c)).join("")}</div><div class="catalog-summary"><strong>${escape(count(t))}</strong><p>${escape(characters.length < config.characterTarget ? t.growth : t.characterIntro)}</p></div></section>
+ <section class="characters-section wrap" id="characters"><div class="section-heading"><div><p class="eyebrow">03 / Solpally</p><h2>${lines(t.characters)}</h2></div><div><p>${escape(t.characterIntro)}</p><a class="text-link" href="${link(l, "characters")}">${escape(t.allCharacters)} →</a></div></div><div class="character-grid home-grid">${selection.map((c) => card(l, c)).join("")}</div>${showcaseCta(t)}</section>
  <section class="feature depth wrap"><div class="depth-visual">${
    depth
      ? `<a href="${characterHref(l, depth)}" class="depth-portrait"><img src="${escape(depth.image)}" alt="${escape(depth.name)}" width="768" height="1152" loading="lazy"><span lang="${depth.language}">${escape(depth.name)}</span></a><div class="personality-note"><span>${escape(t.exampleLabel)}</span><p lang="${depth.language}">${escape(
@@ -70,35 +65,16 @@ export function renderer(config, content, characters, legal) {
      : ""
  }</div><div class="feature-copy"><p class="eyebrow">04 / Solpally</p><h2>${lines(t.depthTitle)}</h2><p>${escape(t.depthBody)}</p>${depth ? `<a class="text-link" href="${characterHref(l, depth)}">${escape(t.depthLink)} →</a>` : ""}</div></section>${getApp(l)}</main>`;
   }
-  function pagination(l, page, total) {
-    const t = content[l];
-    if (total <= 1) return "";
-    let last = 0;
-    return `<nav class="pagination" aria-label="${escape(t.pagination)}">${page > 1 ? `<a rel="prev" href="${link(l, listPath(page - 1))}">${escape(t.previous)}</a>` : `<span aria-disabled="true">${escape(t.previous)}</span>`}${pageNumbers(
-      page,
-      total,
-    )
-      .map((n) => {
-        const gap = n - last > 1 ? '<span aria-hidden="true">…</span>' : "";
-        last = n;
-        return (
-          gap +
-          (n === page
-            ? `<span aria-current="page">${n}</span>`
-            : `<a href="${link(l, listPath(n))}" aria-label="${escape(format(t.pageLabel, { page: n, pages: total }))}">${n}</a>`)
-        );
-      })
-      .join(
-        "",
-      )}${page < total ? `<a rel="next" href="${link(l, listPath(page + 1))}">${escape(t.next)}</a>` : `<span aria-disabled="true">${escape(t.next)}</span>`}</nav>`;
+  function showcaseCta(t) {
+    return `<div class="showcase-cta"><div><h2>${escape(t.showcaseTitle)}</h2><p>${escape(t.showcaseBody)}</p></div>${cta(t, true, t.exploreMore)}</div>`;
   }
-  function catalog(l, items, page, total) {
+  function catalog(l) {
     const t = content[l];
-    return `<main id="main"><section class="catalog wrap"><div class="catalog-heading"><p class="eyebrow">Solpally</p><h1>${lines(t.browseTitle)}</h1><p class="lead">${escape(t.browseIntro)}</p></div><div class="catalog-toolbar"><strong>${escape(format(t.countTotal, { count: characters.length }))}</strong><span>${escape(format(t.pageLabel, { page, pages: total }))}</span></div><div class="character-grid catalog-grid" data-page-size="${config.charactersPerPage}" data-page="${page}">${items.map((c, i) => card(l, c, i < 2, true)).join("") || `<p>${escape(t.empty)}</p>`}</div>${pagination(l, page, total)}<p class="small-note catalog-note">${escape(t.catalogNote)}</p><p class="small-note">${escape(t.nativeNote)}</p></section>${getApp(l)}</main>`;
+    return `<main id="main"><section class="catalog wrap"><div class="catalog-heading"><p class="eyebrow">Solpally</p><h1>${lines(t.browseTitle)}</h1><p class="lead">${escape(t.browseIntro)}</p></div><div class="character-grid catalog-grid">${characters.map((c, i) => card(l, c, i < 2, true)).join("") || `<p>${escape(t.empty)}</p>`}</div>${showcaseCta(t)}<p class="small-note catalog-note">${escape(t.catalogNote)}</p><p class="small-note">${escape(t.nativeNote)}</p></section>${getApp(l)}</main>`;
   }
-  function profile(l, c, index) {
+  function profile(l, c) {
     const t = content[l],
-      back = listPath(Math.floor(index / config.charactersPerPage) + 1);
+      back = "characters";
     return `<main id="main"><section class="profile wrap"><a class="text-link back-link" href="${link(l, back)}">← ${escape(t.backCatalog)}</a><div class="profile-layout"><div class="profile-image"><img src="${escape(c.image)}" alt="${escape(c.name)}" width="768" height="1152" fetchpriority="high"></div><div class="profile-copy"><p class="eyebrow">Solpally · ${escape(t.profileTitle)}</p><h1 lang="${c.language}">${escape(c.name)}</h1><p class="identity" lang="${c.language}">${c.age ? escape(c.language === "ja" ? c.age + "歳" : c.language === "zh-Hant" ? c.age + " 歲" : c.age + " years old") : ""}${c.occupation ? " · " + escape(c.occupation) : ""}</p><span class="language-pill">${escape(t.defaultLanguage)} · ${escape(t.languageLabels[c.language])}</span><p class="profile-intro" lang="${c.language}">${escape(c.introduction)}</p>${cta(t, false, t.profileDownload)}<p class="small-note">${escape(t.catalogNote)}</p></div></div><div class="biography" lang="${c.language}">${c.sections
       .map(
         (s) =>
@@ -125,7 +101,7 @@ export function renderer(config, content, characters, legal) {
       date = p === "support" ? config.updatedAt : legal.updatedAt;
     return `<main id="main"><article class="document wrap"><a class="text-link" href="${link(l)}">← ${escape(t.back)}</a><header class="document-heading"><p class="eyebrow">Solpally Labs</p><h1>${escape(t[p])}</h1><p class="lead">${escape(interpolate(t[p + "Intro"]))}</p><p class="small-note">${escape(t.updated)}: <time datetime="${escape(date)}">${escape(date)}</time> · ${escape(t.operator)}: ${escape(config.operatorName)}</p>${p === "support" ? `<a class="button secondary" href="mailto:${escape(config.supportEmail)}">${escape(t.emailUs)} ↗</a>` : ""}</header><div class="document-body">${t[p + "Sections"].map(([title, body]) => `<section><h2>${escape(title)}</h2><p>${legalBody(body)}</p></section>`).join("")}${p === "terms" ? `<p><a class="text-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">${escape(t.appleEula)}</a></p>` : ""}${p === "support" ? `<div class="support-links"><a href="https://apps.apple.com/account/subscriptions">${escape(t.appleSubscriptions)}</a><a href="https://reportaproblem.apple.com/">${escape(t.appleRefund)}</a></div>` : ""}</div></article>${getApp(l)}</main>`;
   }
-  function sitemapPage(l, totalPages) {
+  function sitemapPage(l) {
     const t = content[l];
     return `<main id="main"><article class="document wrap"><p class="eyebrow">Solpally</p><h1>${escape(t.siteMapTitle)}</h1><p class="lead">${escape(t.siteMapIntro)}</p><div class="document-body"><section><h2>${escape(t.siteMapPages)}</h2><ul class="sitemap-links">${[
       ["", t.home],
@@ -139,7 +115,7 @@ export function renderer(config, content, characters, legal) {
       )
       .join(
         "",
-      )}</ul></section><section><h2>${escape(t.siteMapPagination)}</h2><ul class="sitemap-links">${Array.from({ length: totalPages }, (_, i) => `<li><a href="${link(l, listPath(i + 1))}">${escape(format(t.pageNumber, { page: i + 1 }))}</a></li>`).join("")}</ul></section><section><h2>${escape(t.siteMapCharacters)}</h2><ul class="sitemap-links">${characters.map((c) => `<li><a lang="${c.language}" href="${characterHref(l, c)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(c.name + " (" + t.newTab + ")")}">${escape(c.name)}</a></li>`).join("")}</ul></section></div></article>${getApp(l)}</main>`;
+      )}</ul></section><section><h2>${escape(t.siteMapCharacters)}</h2><ul class="sitemap-links">${characters.map((c) => `<li><a lang="${c.language}" href="${characterHref(l, c)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(c.name + " (" + t.newTab + ")")}">${escape(c.name)}</a></li>`).join("")}</ul></section></div></article>${getApp(l)}</main>`;
   }
   function shell(l, p, body, { title, description, noindex = false } = {}) {
     const t = content[l],

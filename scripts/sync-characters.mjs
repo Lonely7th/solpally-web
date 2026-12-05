@@ -10,7 +10,7 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-import { validateCatalog } from "./catalog.mjs";
+import { selectShowcase } from "./catalog.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 export async function syncCharacters(
   appRoot = path.resolve(root, "../luna-ai"),
@@ -50,8 +50,12 @@ export async function syncCharacters(
     });
     return "/assets/characters/" + file;
   };
+  const config = JSON.parse(
+    await readFile(path.join(root, "site.config.json"), "utf8"),
+  );
+  const wanted = new Set(config.showcaseCharacterIds);
   const items = pkg.entries
-    .filter((e) => e.status === "published")
+    .filter((e) => e.status === "published" && wanted.has(e.id))
     .map((e) => {
       const c = e.character,
         p = profiles[e.id];
@@ -79,7 +83,7 @@ export async function syncCharacters(
       };
     });
   const catalog = { schemaVersion: 1, items };
-  catalog.items = validateCatalog(catalog);
+  catalog.items = selectShowcase(catalog, config.showcaseCharacterIds);
   const result = JSON.stringify(catalog, null, 2) + "\n";
   // Validate every source before updating the committed public snapshot.
   for (const t of transfers) {

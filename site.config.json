@@ -4,9 +4,7 @@
   "supportEmail": "solpally@yeah.net",
   "appStoreUrl": "",
   "apiUrl": "https://open.aibusgo.com:8467",
-  "updatedAt": "2026-12-04",
-  "charactersPerPage": 10,
-  "characterTarget": 1000,
+  "updatedAt": "2026-12-05",
   "featuredCharacterIds": [
     "onodera-rin",
     "noah",
@@ -18,5 +16,17 @@
   "seo": {
     "googleSiteVerification": "",
     "bingSiteVerification": "3F83BCF9987F0F323DAE2FF70C4A958F"
-  }
+  },
+  "showcaseCharacterIds": [
+    "alex",
+    "asakura-suzune",
+    "emily",
+    "kiryu-sota",
+    "lu-chengan",
+    "noah",
+    "onodera-rin",
+    "shen-zhiyao",
+    "shiraishi-satsuki",
+    "xu-qinghe"
+  ]
 }

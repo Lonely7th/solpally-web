@@ -34,8 +34,8 @@ test("localized canonicals, reciprocal language URLs and profile sharing reflect
     );
     assert(!JSON.stringify(graph).includes('"@type":"Person"'));
   }
-  const page = seo("ja", "characters/page/2");
-  assert.equal(page.canonical, "https://solpally.com/ja/characters/page/2");
+  const page = seo("ja", "characters");
+  assert.equal(page.canonical, "https://solpally.com/ja/characters");
   assert.equal(page.breadcrumbs.at(-1).url, page.canonical);
   assert.equal(seo("en", "").image.width, 1200);
 });
@@ -65,7 +65,7 @@ test("XML includes language equivalents, published image URLs and honest modific
   assert(!xml.includes("404"));
   assert(xml.includes("<lastmod>2026-12-04</lastmod>"));
 });
-test("new-tab cards keep pagination local; sitemap and non-indexed 404 have accurate metadata", async () => {
+test("showcase new-tab cards and sitemap include only selected roles, with accurate metadata", async () => {
   const dir = path.join(root, ".checks", "seo-" + Date.now());
   await mkdir(dir, { recursive: true });
   const items = Array.from({ length: 11 }, (_, i) => ({
@@ -77,6 +77,7 @@ test("new-tab cards keep pagination local; sitemap and non-indexed 404 have accu
     outputDir: dir,
     catalogOverride: { schemaVersion: 1, items },
     configOverrides: {
+      showcaseCharacterIds: items.slice(0, 10).map((c) => c.id),
       seo: {
         googleSiteVerification: "public-google-token",
         bingSiteVerification: "public-bing-token",
@@ -88,7 +89,7 @@ test("new-tab cards keep pagination local; sitemap and non-indexed 404 have accu
     (list.match(/target="_blank" rel="noopener noreferrer"/g) || []).length,
     10,
   );
-  assert(list.includes('rel="next" href="/characters/page/2"'));
+  assert(!list.includes("characters/page/"));
   assert(!list.includes('rel="next" target="_blank"'));
   assert(
     list.includes(
@@ -96,27 +97,22 @@ test("new-tab cards keep pagination local; sitemap and non-indexed 404 have accu
     ),
   );
   assert(list.includes('name="msvalidate.01" content="public-bing-token"'));
-  const page2 = await readFile(
-    path.join(dir, "characters/page/2.html"),
-    "utf8",
-  );
-  assert(
-    page2.includes(
-      'rel="canonical" href="https://solpally.com/characters/page/2"',
-    ),
+  await assert.rejects(
+    readFile(path.join(dir, "characters/page/2.html"), "utf8"),
   );
   const graph = JSON.parse(
-    page2.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
+    list.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
   );
   assert.equal(
     graph["@graph"].find((n) => n["@type"] === "ItemList").numberOfItems,
-    1,
+    10,
   );
   const map = await readFile(path.join(dir, "ja/sitemap.html"), "utf8");
-  assert(map.includes("/ja/characters/sample-10"));
-  assert(map.includes("/ja/characters/page/2"));
+  assert(map.includes("/ja/characters/sample-09"));
+  assert(!map.includes("/ja/characters/sample-10"));
+  assert(!map.includes("/ja/characters/page/2"));
   const xml = await readFile(path.join(dir, "sitemap-1.xml"), "utf8");
-  assert.equal((xml.match(/<url>/g) || []).length, 54);
+  assert.equal((xml.match(/<url>/g) || []).length, 48);
   assert(!xml.includes("/404"));
   assert(!xml.includes("/admin"));
   const missing = await readFile(path.join(dir, "404.html"), "utf8");
