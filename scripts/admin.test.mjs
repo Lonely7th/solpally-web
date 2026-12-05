@@ -17,7 +17,7 @@ test("Admin pages are isolated from marketing SEO and contain no credential defa
     assert(result.files.includes(file));
     const html = await readFile(path.join(dir, file), "utf8");
     assert(html.includes('name="robots" content="noindex,nofollow"'));
-    assert(html.includes('<script src="/admin.js" defer></script>'));
+    assert(html.includes('<script type="module" src="/admin.js"></script>'));
     assert(!html.includes('rel="canonical"'));
     assert(!html.includes("aiwhaler@"));
   }

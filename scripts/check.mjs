@@ -39,7 +39,7 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
   const html = await readFile(path.join(result.dist, file), "utf8");
   if (file === "admin.html" || file.startsWith("admin/")) {
     assert(html.includes('name="robots" content="noindex,nofollow"'));
-    assert(html.includes('<script src="/admin.js" defer></script>'));
+    assert(html.includes('<script type="module" src="/admin.js"></script>'));
     assert(!html.includes('rel="canonical"'));
     continue;
   }

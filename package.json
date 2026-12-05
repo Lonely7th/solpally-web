@@ -10,7 +10,8 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test scripts/test.mjs scripts/seo.test.mjs scripts/admin.test.mjs",
+    "test": "node --test scripts/test.mjs scripts/seo.test.mjs scripts/admin.test.mjs scripts/admin-request.test.mjs",
+    "test:admin-browser": "node scripts/admin-browser.mjs",
     "sync:characters": "node scripts/sync-characters.mjs",
     "sync:characters:check": "node scripts/sync-characters.mjs --check"
   },

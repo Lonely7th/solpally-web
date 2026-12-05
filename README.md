@@ -41,6 +41,8 @@ npm.cmd test
 
 管理员后台文档见 [docs/ADMIN_V1.md](docs/ADMIN_V1.md)，支持账号密码登录（固定七天）、统计、用户查询/编辑及停用/恢复。后端默认关闭；先按文档完成服务器更新、隐藏输入初始化 root 密码、配置 ADMIN_ENABLED，再部署官网。初始密码不包含在仓库中，Vercel 无需配置管理员凭据。
 
+Admin 的只读请求设有 10 秒超时和最多两次重试；写操作不自动重复。网关故障不被当作登录过期，概览和趋势分别加载并提供单独重试。请求策略测试包含在 `npm test`。可选浏览器故障注入验证使用 `npm run test:admin-browser`，需已安装的 `@playwright/test` 与 Chromium；可通过 `PLAYWRIGHT_MODULE_PATH` 指定已有模块路径，通过 `ADMIN_BROWSER_EXECUTABLE` 指定 Chrome 可执行文件。验证只使用本地假数据，不登录生产账号。
+
 ## 内容与样式
 
 采用已确认 Pinterest 风格：白／暖白底、黑色大标题、`#e60023` 主操作、16/32px 圆角、图片优先。不使用 Pinterest 专有字体。Logo 与下载区插画使用用户已确认的女孩／月亮素材，导航图标已压缩为 128px。

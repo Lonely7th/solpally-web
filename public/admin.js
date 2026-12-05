@@ -1,4 +1,5 @@
 /* Administrator data stays in memory. No analytics, localStorage or credential defaults. */
+import { createAdminClient } from "./admin-request.js";
 (() => {
   const $ = (s) => document.querySelector(s);
   const content = $("#content"),
@@ -55,43 +56,25 @@
   function number(n) {
     return n == null ? "无数据" : Number(n).toLocaleString("zh-CN");
   }
+  const request = createAdminClient({
+    getCsrfToken: () => csrf,
+    errorMessages: errors,
+  });
+  function expired(error) {
+    return error.status === 401 && error.code === "UNAUTHENTICATED";
+  }
   async function api(path, body, method) {
-    const r = await fetch("/admin-api" + path, {
-      method: method || (body ? "POST" : "GET"),
-      credentials: "same-origin",
-      cache: "no-store",
-      headers: {
-        ...(body ? { "Content-Type": "application/json" } : {}),
-        ...(csrf ? { "X-CSRF-Token": csrf } : {}),
-      },
-      ...(body ? { body: JSON.stringify(body) } : {}),
-    });
-    let value;
     try {
-      value = await r.json();
-    } catch {
-      throw new Error("管理服务暂时不可用，请稍后重试。");
-    }
-    if (!r.ok) {
-      if (
-        r.status === 401 &&
-        !["/auth/login", "/auth/session"].includes(path)
-      ) {
+      return await request(path, body, method);
+    } catch (error) {
+      if (expired(error) && !["/auth/login", "/auth/session"].includes(path)) {
         session = null;
         csrf = "";
         dirty = false;
         location.replace("/admin");
       }
-      const code = value.error?.code;
-      throw new Error(
-        (errors[code] || "操作失败，请重试。") +
-          (r.status === 429
-            ? ` ${r.headers.get("Retry-After") || 60} 秒后再试。`
-            : "") +
-          (value.error?.requestId ? `（${value.error.requestId}）` : ""),
-      );
+      throw error;
     }
-    return value;
   }
   function button(text, fn, quiet = false) {
     const b = node("button", text, {
@@ -121,10 +104,10 @@
     s.value = value;
     return s;
   }
-  function section(title) {
+  function section(title, parent = content) {
     const e = node("section", null, { class: "panel" });
     e.append(node("h2", title));
-    content.append(e);
+    parent.append(e);
     return e;
   }
   function table(headers, rows) {
@@ -206,7 +189,8 @@
   }
   async function login() {
     reset("管理员登录");
-    const bootstrap = await api("/auth/bootstrap");
+    let bootstrap = await api("/auth/bootstrap");
+    let uncertain = false;
     const f = node("form", null, { class: "login" }),
       u = node("input", null, {
         autocomplete: "username",
@@ -235,11 +219,45 @@
       ),
     );
     const submit = node("button", "登录", { type: "submit" });
-    f.append(field("账号", u), field("密码", pass), submit);
+    const check = button("重新检查登录状态", recover, true);
+    check.hidden = true;
+    f.append(field("账号", u), field("密码", pass), submit, check);
     content.append(f);
     ready();
-    f.onsubmit = async (e) => {
-      e.preventDefault();
+    async function recover() {
+      msg("正在确认登录状态，请勿重复提交密码…");
+      submit.disabled = true;
+      check.disabled = true;
+      try {
+        session = await api("/auth/session");
+        csrf = session.csrfToken;
+        p.value = "";
+        location.replace("/admin/overview");
+      } catch (error) {
+        if (expired(error)) {
+          // A lost login response may have consumed the previous challenge.
+          // Only prepare a fresh form after a confirmed unauthenticated response.
+          try {
+            bootstrap = await api("/auth/bootstrap");
+            uncertain = false;
+            check.hidden = true;
+            submit.disabled = false;
+            msg("未确认到有效登录，验证已刷新。请重新输入密码后登录。", true);
+          } catch (refreshError) {
+            check.hidden = false;
+            msg(refreshError.message + " 请先重新检查登录状态。", true);
+          }
+        } else {
+          check.hidden = false;
+          msg(error.message + " 登录结果尚未确认，请重新检查登录状态。", true);
+        }
+      } finally {
+        check.disabled = false;
+      }
+    }
+    f.onsubmit = async (event) => {
+      event.preventDefault();
+      if (submit.disabled || uncertain) return;
       submit.disabled = true;
       submit.textContent = "正在登录…";
       msg();
@@ -251,10 +269,19 @@
         });
         p.value = "";
         location.replace("/admin/overview");
-      } catch (e) {
-        msg(e.message, true);
+      } catch (error) {
+        if (error.uncertain) {
+          uncertain = true;
+          p.value = "";
+          submit.textContent = "正在确认登录…";
+          await recover();
+        } else if (error.code === "ADMIN_CSRF_INVALID") {
+          uncertain = true;
+          p.value = "";
+          await recover();
+        } else msg(error.message, true);
       } finally {
-        submit.disabled = false;
+        submit.disabled = uncertain;
         submit.textContent = "登录";
       }
     };
@@ -281,11 +308,69 @@
       button("刷新", overview, true),
     );
     content.append(filters);
-    const [data, trend] = await Promise.all([
-      api(`/stats/overview?days=${days}&environment=${environment}`),
-      api(`/stats/trends?days=${days}&environment=${environment}`),
+    const cardsTarget = node("div", null, { "data-module": "overview" });
+    const trendTarget = node("div", null, { "data-module": "trends" });
+    const detailsTarget = node("div");
+    content.append(cardsTarget, trendTarget, detailsTarget);
+    const query = `?days=${days}&environment=${environment}`;
+    const state = new Map([
+      ["overview", "loading"],
+      ["trends", "loading"],
     ]);
-    if (view !== viewVersion) return;
+    function status(key, value) {
+      if (view !== viewVersion) return;
+      state.set(key, value);
+      const loading = [...state.values()].includes("loading");
+      const failed = [...state.values()].includes("failed");
+      msg(
+        failed
+          ? "部分数据暂未加载，可在对应模块单独重试。"
+          : loading
+            ? "正在加载管理数据…"
+            : "",
+        failed,
+      );
+      content.setAttribute("aria-busy", String(loading));
+    }
+    async function load(key, target, title, render) {
+      if (view !== viewVersion) return;
+      if (key === "overview") detailsTarget.replaceChildren();
+      target.replaceChildren(
+        node("p", `正在加载${title}…`, { role: "status", class: "muted" }),
+      );
+      target.setAttribute("aria-busy", "true");
+      status(key, "loading");
+      try {
+        const data = await api(`/stats/${key}${query}`);
+        if (view !== viewVersion) return;
+        target.replaceChildren();
+        render(data);
+        status(key, "ready");
+      } catch (error) {
+        if (view !== viewVersion) return;
+        if (key === "overview") detailsTarget.replaceChildren();
+        const panel = node("section", null, { class: "panel" });
+        panel.append(
+          node("h2", `${title}加载失败`),
+          node("p", error.message, { role: "alert" }),
+          button(`重试${title}`, () => load(key, target, title, render), true),
+        );
+        target.replaceChildren(panel);
+        status(key, "failed");
+      } finally {
+        target.setAttribute("aria-busy", "false");
+      }
+    }
+    await Promise.allSettled([
+      load("overview", cardsTarget, "概览", (data) =>
+        renderOverview(data, cardsTarget, detailsTarget),
+      ),
+      load("trends", trendTarget, "趋势", (data) =>
+        renderTrend(data, trendTarget),
+      ),
+    ]);
+  }
+  function renderOverview(data, cardsTarget, detailsTarget) {
     const cards = node("div", null, { class: "cards" });
     for (const [title, value] of [
       ["当前用户", data.users],
@@ -304,8 +389,51 @@
       );
       cards.append(c);
     }
-    content.append(cards);
-    const panel = section("聊天趋势");
+    cardsTarget.append(cards);
+    section("用量与任务", detailsTarget).append(
+      table(
+        ["指标", "数值"],
+        [
+          ["体力消耗", number(data.usage.chargedPoints)],
+          ["缓存命中输入 Token", number(data.usage.prompt_cache_hit_tokens)],
+          ["缓存未命中输入 Token", number(data.usage.prompt_cache_miss_tokens)],
+          ["环境未知模型调用", number(data.usage.unknownEnvironmentCalls)],
+          ["用量未知调用", number(data.usage.unknownUsageCalls)],
+          ["失败率", data.failureRate + "%"],
+          ["处理中", data.queued],
+          ["已取消", data.cancelled],
+          ["停用用户", data.suspendedUsers],
+          ["对话活跃用户", data.chatActiveUsers],
+          ["新增付费用户", data.newPaidUsers],
+        ],
+      ),
+    );
+    section("已记录订阅交易", detailsTarget).append(
+      table(
+        ["币种", "状态", "交易数", "记录金额"],
+        data.transactions.map((x) => [
+          x.currency,
+          x.revoked ? "已撤销" : "有效",
+          x.count,
+          x.recordedAmount ?? "金额未知",
+        ]),
+      ),
+      node(
+        "p",
+        `金额按币种分列，不代表 Apple 实际结算或净收入。金额未知交易：${data.unknownAmountTransactions}。`,
+        { class: "muted" },
+      ),
+    );
+    detailsTarget.append(
+      node(
+        "p",
+        `时间：${data.timeZone} · 更新于 ${date(data.generatedAt)} · 活跃数据自 ${date(data.activityCoverageFrom)} 起记录。账号统计不区分支付环境；聊天和计费统计按所选环境显示。`,
+        { class: "muted" },
+      ),
+    );
+  }
+  function renderTrend(trend, target) {
+    const panel = section("聊天趋势", target);
     const ns = "http://www.w3.org/2000/svg",
       svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 600 150");
@@ -343,48 +471,6 @@
         ]),
       ),
     );
-    section("用量与任务").append(
-      table(
-        ["指标", "数值"],
-        [
-          ["体力消耗", number(data.usage.chargedPoints)],
-          ["缓存命中输入 Token", number(data.usage.prompt_cache_hit_tokens)],
-          ["缓存未命中输入 Token", number(data.usage.prompt_cache_miss_tokens)],
-          ["环境未知模型调用", number(data.usage.unknownEnvironmentCalls)],
-          ["用量未知调用", number(data.usage.unknownUsageCalls)],
-          ["失败率", data.failureRate + "%"],
-          ["处理中", data.queued],
-          ["已取消", data.cancelled],
-          ["停用用户", data.suspendedUsers],
-          ["对话活跃用户", data.chatActiveUsers],
-          ["新增付费用户", data.newPaidUsers],
-        ],
-      ),
-    );
-    section("已记录订阅交易").append(
-      table(
-        ["币种", "状态", "交易数", "记录金额"],
-        data.transactions.map((x) => [
-          x.currency,
-          x.revoked ? "已撤销" : "有效",
-          x.count,
-          x.recordedAmount ?? "金额未知",
-        ]),
-      ),
-      node(
-        "p",
-        `金额按币种分列，不代表 Apple 实际结算或净收入。金额未知交易：${data.unknownAmountTransactions}。`,
-        { class: "muted" },
-      ),
-    );
-    content.append(
-      node(
-        "p",
-        `时间：${data.timeZone} · 更新于 ${date(data.generatedAt)} · 活跃数据自 ${date(data.activityCoverageFrom)} 起记录。账号统计不区分支付环境；聊天和计费统计按所选环境显示。`,
-        { class: "muted" },
-      ),
-    );
-    ready();
   }
   let searchState = {
     query: "",
@@ -783,6 +869,7 @@
       session = await api("/auth/session");
       csrf = session.csrfToken;
     } catch (e) {
+      if (!expired(e)) throw e;
       if (location.pathname !== "/admin" && location.pathname !== "/admin/") {
         location.replace("/admin");
         return;
@@ -809,8 +896,27 @@
       else throw new Error("管理页面不存在。");
     }
   }
-  main().catch((e) => {
+  function startupError(error) {
     content.setAttribute("aria-busy", "false");
-    msg(e.message, true);
-  });
+    msg(error.message, true);
+    const panel = node("section", null, { class: "panel" });
+    panel.append(
+      node("p", "暂时无法确认管理会话。请重试连接，无需重新输入账号密码。"),
+      button(
+        "重试连接",
+        async () => {
+          panel.remove();
+          msg("正在连接管理服务…");
+          try {
+            await main();
+          } catch (error) {
+            startupError(error);
+          }
+        },
+        true,
+      ),
+    );
+    content.append(panel);
+  }
+  main().catch(startupError);
 })();
