@@ -49,11 +49,11 @@ Vercel 支持将路径 rewrite 到外部服务，浏览器地址保持同源。�
 - `/admin` 和明确列出的管理页面生成静态 HTML；`/admin/users/{id}` 使用严格匹配的 rewrite 到详情页壳，未知路由继续 404。
 - `/admin-api/:path*` 仅映射至 `/v1/admin/:path*`，不能成为任意地址代理。认证鉴权必须在后端执行，前端隐藏入口不构成权限控制。
 - 先做部署环境探针，确认 Vercel 可访问 8467、请求方法和 Cookie 可正常转发、响应不缓存。若失败，不将浏览器直连跨站 Cookie 作为默认替代；先定位链路，必要时另行调整代理方案。
-- 管理 Cookie 不设置 Domain，因此通过官网同源代理返回时属于 `solpally.com`。不尝试在两个域名间共享 Cookie。
+- 管理 Cookie 不设置 Domain，通过官网同源代理返回时属于浏览器最终访问的官网域名（`solpally.com` 或 `www.solpally.com`）。不尝试在两个域名间共享 Cookie。
 - 管理 HTML、所有管理接口和代理响应使用 `Cache-Control: private, no-store`，明确禁用 CDN 缓存；API 另设置 Vercel CDN 缓存控制。不得将已登录响应静态化。
 - 管理页面和接口返回 `X-Robots-Tag: noindex, nofollow`；页面另加 robots meta，不进入 XML/HTML sitemap，不放入公开导航。
 - Admin 使用独立脚本和样式；公共页面仍无需业务脚本。保持现有 CSP，使用同源 fetch，不加入第三方统计脚本或放开任意来源。
-- 生产来源只允许 `https://solpally.com`。预览部署默认不能操作生产后台；开发环境使用单独数据库和明确允许的开发来源。
+- 生产配置为 `https://solpally.com` 或 `https://www.solpally.com` 时，来源检查明确允许这两个官网域名，兼容 Vercel 将主域名跳转到 www 的配置。其他子域名、HTTP、预览部署均不自动放行；开发环境使用单独数据库和明确允许的开发来源，不继承生产别名。
 
 ## 4. 账号密码与七天登录
 
