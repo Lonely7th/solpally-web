@@ -158,6 +158,77 @@ const fillLogin = async (p) => {
   await p.getByRole("button", { name: "登录", exact: true }).click();
 };
 try {
+  const people = Array.from({ length: 21 }, (_, i) => ({
+    id: `person-${i}`,
+    name: `测试人物 ${i}`,
+    characterLanguage: "en",
+    published: i !== 0,
+    plazaVisible: true,
+    revision: 0,
+  }));
+  let conflict = false;
+  await scenario(
+    "character pagination, visibility toggle and stale revision recovery",
+    (p, calls, request) => {
+      if (p === "/characters") {
+        const query = new URL(request.url()).searchParams;
+        const page = Number(query.get("page"));
+        const size = Number(query.get("pageSize"));
+        return json({
+          items: people.slice((page - 1) * size, page * size),
+          total: people.length,
+          page,
+          pageSize: size,
+        });
+      }
+      if (p.endsWith("/avatar")) return { status: 404, body: "" };
+      if (p.endsWith("/visibility")) {
+        const body = request.postDataJSON();
+        assert.equal(request.method(), "PATCH");
+        assert.equal(request.headers()["x-csrf-token"], auth.csrfToken);
+        if (conflict)
+          return {
+            status: 409,
+            contentType: "application/json",
+            body: JSON.stringify({ error: { code: "STATE_CONFLICT" } }),
+          };
+        const person = people.find(
+          (c) => p === `/characters/${c.id}/visibility`,
+        );
+        assert.equal(body.revision, person.revision);
+        person.plazaVisible = body.plazaVisible;
+        person.revision++;
+        return json(person);
+      }
+    },
+    async (p) => {
+      await p.getByRole("cell", { name: "测试人物 0", exact: true }).waitFor();
+      assert.equal(await p.locator("tbody tr").count(), 20);
+      await p.getByRole("button", { name: "下一页", exact: true }).click();
+      await p.getByRole("cell", { name: "测试人物 20", exact: true }).waitFor();
+      await p.getByRole("button", { name: "设为不显示", exact: true }).click();
+      await p.getByRole("button", { name: "设为显示", exact: true }).waitFor();
+      assert.equal(people[20].plazaVisible, false);
+      conflict = true;
+      await p.getByRole("button", { name: "设为显示", exact: true }).click();
+      await p
+        .getByText("资料已被修改，请刷新后重新编辑。", { exact: true })
+        .waitFor();
+      assert.equal(people[20].plazaVisible, false);
+      await p.getByLabel("每页", { exact: true }).selectOption("50");
+      await p.getByRole("cell", { name: "测试人物 0", exact: true }).waitFor();
+      assert.equal(await p.locator("tbody tr").count(), 21);
+      await p.screenshot({
+        path: path.join(outputDir, "admin-characters-mobile.png"),
+        fullPage: true,
+      });
+      console.log(
+        "Character screenshot:",
+        path.join(outputDir, "admin-characters-mobile.png"),
+      );
+    },
+    "/admin/characters",
+  );
   await scenario(
     "transient session 502 retries without showing login",
     (p, c) => (p === "/auth/session" && count(c, p) === 1 ? gateway : null),

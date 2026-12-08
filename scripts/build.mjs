@@ -87,6 +87,7 @@ export async function buildSite({
     ["admin.html", "管理员登录"],
     ["admin/overview.html", "数据概览"],
     ["admin/users.html", "用户管理"],
+    ["admin/characters.html", "AI 人物管理"],
     ["admin/user-detail.html", "用户详情"],
   ])
     await put(file, adminPage(title));

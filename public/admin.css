@@ -399,3 +399,8 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
 }
+
+.character-avatar {
+  object-fit: cover;
+  border-radius: 8px;
+}

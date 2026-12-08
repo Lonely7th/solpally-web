@@ -640,6 +640,120 @@ import { createAdminClient } from "./admin-request.js";
     content.append(pager);
     ready();
   }
+  let characterPage = 1;
+  let characterPageSize = 20;
+  async function characters() {
+    const view = reset("AI 人物管理");
+    content.append(
+      node(
+        "p",
+        "显示状态仅影响后续广场随机选取，不影响当前已展示角色及对话。",
+        { class: "muted" },
+      ),
+    );
+    const controls = node("div", null, { class: "filters" });
+    const size = select(
+      [
+        ["20", "20 人"],
+        ["50", "50 人"],
+      ],
+      String(characterPageSize),
+    );
+    size.setAttribute("aria-label", "每页");
+    size.onchange = async () => {
+      characterPageSize = Number(size.value);
+      characterPage = 1;
+      try {
+        await characters();
+      } catch (e) {
+        msg(e.message, true);
+      }
+    };
+    controls.append(field("每页", size), button("刷新", characters, true));
+    content.append(controls);
+    const data = await api(
+      `/characters?page=${characterPage}&pageSize=${characterPageSize}`,
+    );
+    if (view !== viewVersion) return;
+    content.append(
+      table(
+        ["头像", "名称", "角色 ID", "语言", "目录状态", "显示状态", "操作"],
+        data.items.map((c) => {
+          const avatar = node("img", null, {
+            src: `/admin-api/characters/${encodeURIComponent(c.id)}/avatar`,
+            alt: `${c.name}的头像`,
+            width: "48",
+            height: "48",
+            loading: "lazy",
+            class: "character-avatar",
+          });
+          avatar.onerror = () => avatar.replaceWith(node("span", "暂无头像"));
+          const state = node("span", c.plazaVisible ? "显示" : "不显示");
+          const action = button(
+            c.plazaVisible ? "设为不显示" : "设为显示",
+            async () => {
+              try {
+                const updated = await api(
+                  `/characters/${encodeURIComponent(c.id)}/visibility`,
+                  { revision: c.revision, plazaVisible: !c.plazaVisible },
+                  "PATCH",
+                );
+                Object.assign(c, updated);
+                state.textContent = c.plazaVisible ? "显示" : "不显示";
+                action.textContent = c.plazaVisible ? "设为不显示" : "设为显示";
+                msg("已保存，仅影响后续广场随机选取。");
+              } catch (e) {
+                // Refresh after an uncertain write or a stale revision before allowing another toggle.
+                await characters();
+                throw e;
+              }
+            },
+            true,
+          );
+          return [
+            avatar,
+            c.name,
+            c.id,
+            { en: "英文", ja: "日文", "zh-Hant": "繁体中文" }[
+              c.characterLanguage
+            ] || c.characterLanguage,
+            c.published ? "已发布" : "未发布（不参与选取）",
+            state,
+            action,
+          ];
+        }),
+      ),
+    );
+    const pager = node("div", null, { class: "actions" });
+    const prev = button(
+      "上一页",
+      async () => {
+        characterPage--;
+        await characters();
+      },
+      true,
+    );
+    const next = button(
+      "下一页",
+      async () => {
+        characterPage++;
+        await characters();
+      },
+      true,
+    );
+    prev.disabled = data.page <= 1;
+    next.disabled = data.page * data.pageSize >= data.total;
+    pager.append(
+      node(
+        "span",
+        `共 ${data.total} 人 · 第 ${data.page} / ${Math.max(1, Math.ceil(data.total / data.pageSize))} 页`,
+      ),
+      prev,
+      next,
+    );
+    content.append(pager);
+    ready();
+  }
   async function detail(id) {
     const view = reset("用户详情");
     const filters = node("div", null, { class: "filters" });
@@ -890,6 +1004,7 @@ import { createAdminClient } from "./admin-request.js";
         a.setAttribute("aria-current", "page");
     if (location.pathname === "/admin/overview") await overview();
     else if (location.pathname === "/admin/users") await users();
+    else if (location.pathname === "/admin/characters") await characters();
     else {
       const m = location.pathname.match(/^\/admin\/users\/([a-f0-9-]{36})$/);
       if (m) await detail(m[1]);

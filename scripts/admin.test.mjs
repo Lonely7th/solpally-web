@@ -12,6 +12,7 @@ test("Admin pages are isolated from marketing SEO and contain no credential defa
     "admin.html",
     "admin/overview.html",
     "admin/users.html",
+    "admin/characters.html",
     "admin/user-detail.html",
   ]) {
     assert(result.files.includes(file));
