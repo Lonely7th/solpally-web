@@ -679,15 +679,19 @@ import { createAdminClient } from "./admin-request.js";
       table(
         ["头像", "名称", "角色 ID", "语言", "目录状态", "显示状态", "操作"],
         data.items.map((c) => {
-          const avatar = node("img", null, {
-            src: `/admin-api/characters/${encodeURIComponent(c.id)}/avatar?v=${encodeURIComponent(c.avatarVersion || "")}`,
-            alt: `${c.name}的头像`,
-            width: "192",
-            height: "192",
-            loading: "lazy",
-            class: "character-avatar",
-          });
-          avatar.onerror = () => avatar.replaceWith(node("span", "暂无头像"));
+          const avatar = c.avatarUrl
+            ? node("img", null, {
+                src: c.avatarUrl,
+                alt: `${c.name}的头像`,
+                width: "192",
+                height: "192",
+                loading: "lazy",
+                class: "character-avatar",
+                referrerpolicy: "no-referrer",
+              })
+            : node("span", "暂无头像");
+          if (c.avatarUrl)
+            avatar.onerror = () => avatar.replaceWith(node("span", "暂无头像"));
           const state = node("span", c.plazaVisible ? "显示" : "不显示");
           const action = button(
             c.plazaVisible ? "设为不显示" : "设为显示",

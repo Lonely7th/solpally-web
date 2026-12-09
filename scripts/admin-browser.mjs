@@ -22,13 +22,17 @@ const csp = config.headers
 let cacheFixture = null;
 const server = createServer(async (req, res) => {
   try {
-    if (cacheFixture && req.url.startsWith("/admin-api/")) {
+    if (
+      cacheFixture &&
+      (req.url.startsWith("/admin-api/") ||
+        req.url.startsWith("/public/assets/"))
+    ) {
       const url = new URL(req.url, "http://localhost");
-      if (url.pathname.endsWith("/avatar")) {
+      if (url.pathname.startsWith("/public/assets/")) {
         cacheFixture.loads++;
         res.writeHead(200, {
           "content-type": "image/png",
-          "cache-control": "private, max-age=86400, immutable",
+          "cache-control": "public, max-age=86400",
           "cdn-cache-control": "no-store",
         });
         res.end(
@@ -57,6 +61,7 @@ const server = createServer(async (req, res) => {
                     plazaVisible: true,
                     revision: 0,
                     avatarVersion: cacheFixture.version,
+                    avatarUrl: `${base}/public/assets/avatar?v=${cacheFixture.version}`,
                   },
                 ],
                 total: 1,
@@ -160,6 +165,20 @@ async function scenario(name, handler, verify, route = "/admin/overview") {
     calls = [];
   const page = await context.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
+  await context.route(
+    "https://open.aibusgo.com:8467/public/assets/**",
+    async (r) => {
+      calls.push(new URL(r.request().url()).pathname);
+      await r.fulfill({
+        status: 200,
+        contentType: "image/png",
+        body: Buffer.from(
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2ioAAAAASUVORK5CYII=",
+          "base64",
+        ),
+      });
+    },
+  );
   await context.route("**/admin-api/**", async (r) => {
     const p = new URL(r.request().url()).pathname.replace("/admin-api", "");
     calls.push(p);
@@ -246,6 +265,7 @@ try {
     name: `测试人物 ${i}`,
     characterLanguage: "en",
     published: i !== 0,
+    avatarUrl: `https://open.aibusgo.com:8467/public/assets/person-${i}?v=content-digest`,
     plazaVisible: true,
     revision: 0,
   }));
@@ -284,8 +304,13 @@ try {
         return json(person);
       }
     },
-    async (p) => {
+    async (p, calls) => {
       await p.getByRole("cell", { name: "测试人物 0", exact: true }).waitFor();
+      await p.waitForFunction(
+        () => document.querySelector(".character-avatar")?.naturalWidth > 0,
+      );
+      assert(calls.includes("/public/assets/person-0"));
+      assert(!calls.some((path) => /^\/characters\/[^/]+\/avatar$/.test(path)));
       assert.equal(await p.locator("tbody tr").count(), 20);
       await p.getByRole("button", { name: "下一页", exact: true }).click();
       await p.getByRole("cell", { name: "测试人物 20", exact: true }).waitFor();
