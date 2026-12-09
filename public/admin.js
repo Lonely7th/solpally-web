@@ -682,8 +682,8 @@ import { createAdminClient } from "./admin-request.js";
           const avatar = node("img", null, {
             src: `/admin-api/characters/${encodeURIComponent(c.id)}/avatar`,
             alt: `${c.name}的头像`,
-            width: "48",
-            height: "48",
+            width: "192",
+            height: "192",
             loading: "lazy",
             class: "character-avatar",
           });
