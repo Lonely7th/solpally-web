@@ -19,8 +19,54 @@ const config = JSON.parse(
 const csp = config.headers
   .flatMap((x) => x.headers)
   .find((x) => x.key === "Content-Security-Policy").value;
+let cacheFixture = null;
 const server = createServer(async (req, res) => {
   try {
+    if (cacheFixture && req.url.startsWith("/admin-api/")) {
+      const url = new URL(req.url, "http://localhost");
+      if (url.pathname.endsWith("/avatar")) {
+        cacheFixture.loads++;
+        res.writeHead(200, {
+          "content-type": "image/png",
+          "cache-control": "private, max-age=86400, immutable",
+          "cdn-cache-control": "no-store",
+        });
+        res.end(
+          Buffer.from(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2ioAAAAASUVORK5CYII=",
+            "base64",
+          ),
+        );
+        return;
+      }
+      res.writeHead(200, {
+        "content-type": "application/json",
+        "cache-control": "private, no-store",
+      });
+      res.end(
+        JSON.stringify(
+          url.pathname.endsWith("/auth/session")
+            ? auth
+            : {
+                items: [
+                  {
+                    id: "cache-person",
+                    name: "缓存人物",
+                    characterLanguage: "en",
+                    published: true,
+                    plazaVisible: true,
+                    revision: 0,
+                    avatarVersion: cacheFixture.version,
+                  },
+                ],
+                total: 1,
+                page: 1,
+                pageSize: 20,
+              },
+        ),
+      );
+      return;
+    }
     let name = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
@@ -158,6 +204,43 @@ const fillLogin = async (p) => {
   await p.getByRole("button", { name: "登录", exact: true }).click();
 };
 try {
+  // Routing/interception disables Chromium's HTTP cache. Use a real HTTP server
+  // and a separate un-intercepted context to verify repeat visits transfer no image.
+  cacheFixture = { version: "version-1", loads: 0 };
+  const cacheContext = await browser.newContext();
+  try {
+    const p = await cacheContext.newPage();
+    const waitAvatar = async () => {
+      await p.locator(".character-avatar").waitFor();
+      await p.waitForFunction(() => {
+        const img = document.querySelector(".character-avatar");
+        return img?.complete && img.naturalWidth > 0;
+      });
+    };
+    await p.goto(base + "/admin/characters");
+    await waitAvatar();
+    assert.equal(cacheFixture.loads, 1);
+    await p.getByRole("button", { name: "刷新", exact: true }).click();
+    await waitAvatar();
+    assert.equal(cacheFixture.loads, 1);
+    await p.reload();
+    await waitAvatar();
+    assert.equal(cacheFixture.loads, 1);
+    cacheFixture.version = "version-2";
+    await p.getByRole("button", { name: "刷新", exact: true }).click();
+    await p.waitForFunction(() =>
+      document.querySelector(".character-avatar")?.src.endsWith("v=version-2"),
+    );
+    await waitAvatar();
+    assert.equal(cacheFixture.loads, 2);
+    checks++;
+    console.log(
+      "PASS avatar browser cache reused across refresh and reload; new version downloads once",
+    );
+  } finally {
+    cacheFixture = null;
+    await cacheContext.close();
+  }
   const people = Array.from({ length: 21 }, (_, i) => ({
     id: `person-${i}`,
     name: `测试人物 ${i}`,

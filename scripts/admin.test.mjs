@@ -52,4 +52,13 @@ test("Admin pages are isolated from marketing SEO and contain no credential defa
         ),
     ),
   );
+  // API cache policy comes from the backend so versioned avatars can be cached
+  // privately, while admin JSON and failures keep their no-store policy.
+  assert(
+    !config.headers.some(
+      (rule) =>
+        rule.source === "/admin:rest(.*)" &&
+        rule.headers.some((h) => h.key === "Cache-Control"),
+    ),
+  );
 });
