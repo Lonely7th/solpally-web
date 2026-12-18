@@ -4,7 +4,8 @@ import { test } from "node:test";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pageSeo, jsonLd, sitemapXml } from "./seo.mjs";
-import { buildSite } from "./build.mjs";
+import { buildSite as build } from "./build.mjs";
+const buildSite = (options = {}) => build({ ...options, configOverrides: { filingMode: false, ...options.configOverrides } });
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (f) =>
   JSON.parse(await readFile(path.join(root, f), "utf8"));

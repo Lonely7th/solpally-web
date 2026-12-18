@@ -4,7 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { validateCatalog, selectShowcase } from "./catalog.mjs";
-import { buildSite } from "./build.mjs";
+import { buildSite as build } from "./build.mjs";
+const buildSite = (options = {}) => build({ ...options, configOverrides: { filingMode: false, ...options.configOverrides } });
 import { syncCharacters } from "./sync-characters.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const catalog = JSON.parse(

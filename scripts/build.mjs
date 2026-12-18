@@ -6,6 +6,7 @@ import { selectShowcase, LANGUAGES } from "./catalog.mjs";
 import { renderer, escape } from "./site.mjs";
 import { syncCharacters } from "./sync-characters.mjs";
 import { sitemapXml } from "./seo.mjs";
+import { filingPage, filingDocument } from "./filing.mjs";
 import { adminPage } from "./admin.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (name) =>
@@ -102,7 +103,13 @@ export async function buildSite({
     );
   const page = async (l, p, body, meta) => {
     const file = (l === "en" ? "" : l + "/") + (p ? p + ".html" : "index.html");
-    await put(file, r.shell(l, p, body, meta));
+    const document = ["privacy", "terms", "support"].includes(p);
+    if (config.filingMode) {
+      await put(file, document ? filingDocument(l, p, body, content, config) : filingPage());
+      if (!document) return;
+    } else {
+      await put(file, r.shell(l, p, body, meta));
+    }
     urls.push({
       locale: l,
       path: p,
@@ -136,7 +143,7 @@ export async function buildSite({
   const t = content.en;
   await put(
     "404.html",
-    r.shell(
+    config.filingMode ? filingPage() : r.shell(
       "en",
       "",
       `<main id="main"><section class="not-found wrap"><p class="eyebrow">404</p><h1>${escape(t.notFound)}</h1><p>${escape(t.notFoundBody)}</p><a class="button secondary" href="/">${escape(t.back)}</a></section>${r.getApp("en")}</main>`,

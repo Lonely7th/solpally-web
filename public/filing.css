@@ -1,0 +1,9 @@
+body { margin: 0; background: #fff; color: #222; font-family: system-ui, sans-serif; line-height: 1.7; }
+.filing { min-height: 100vh; display: grid; place-items: center; }
+.filing main { padding: 24px; text-align: center; }
+.filing h1 { margin: 0; font-size: clamp(18px, 4vw, 24px); font-weight: 400; }
+body > nav, main, footer { max-width: 850px; margin: auto; padding: 24px; }
+a { color: #333; overflow-wrap: anywhere; }
+nav a, footer > a { display: inline-block; margin-right: 20px; }
+h1 { line-height: 1.4; }
+.document-body p { white-space: pre-line; }
