@@ -131,6 +131,13 @@ p {
 .button.secondary:hover {
   background: #c8c8c1;
 }
+.hero-copy .actions > .button[href="#get-app"] {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.hero-copy .actions > .button[href="#get-app"]:hover {
+  background: var(--body);
+}
 .text-link {
   display: inline-flex;
   gap: 12px;
