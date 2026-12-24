@@ -43,11 +43,17 @@ export function renderer(config, content, characters, legal) {
     const t = content[l].reservation;
     const messages = ["sending", "success", "limited", "invalid", "error"]
       .map((key) => `data-${key}="${escape(t[key])}"`).join(" ");
-    return `<form class="launch-form" method="post" action="/api/launch-notify" data-launch-notify ${messages}>
+    return `<form class="launch-form" method="post" action="/api/launch-notify" data-launch-notify data-platform-missing="${escape(t.platformMissing)}" ${messages}>
+      ${config.appStoreUrl
+        ? '<input type="hidden" name="platform" value="android">'
+        : `<fieldset><legend>${escape(t.platform)}</legend>
+          <label><input type="checkbox" name="platform" value="ios"> iOS</label>
+          <label><input type="checkbox" name="platform" value="android"> Android</label>
+        </fieldset>`}
       <label for="launch-email">${escape(t.email)}</label>
       <input id="launch-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="launch-purpose" required>
       <p id="launch-purpose">${escape(t.purpose)} <a href="${link(l, "privacy")}#launch-notifications">${escape(content[l].privacy)}</a></p>
-      <button class="button primary" type="submit" disabled>${escape(t.button)}</button>
+      <button class="button primary" type="submit" disabled>${escape(config.appStoreUrl ? t.androidButton : t.button)}</button>
       <p role="status" aria-live="polite"></p>
       <noscript><p>${escape(t.noscript)}</p></noscript>
     </form>`;
@@ -59,7 +65,7 @@ export function renderer(config, content, characters, legal) {
   }
   function getApp(l) {
     const t = content[l];
-    return `<section class="get-app wrap" id="get-app" data-download-state="${config.appStoreUrl ? "live" : "coming-soon"}"><div class="download-panel"><img class="download-art" src="/assets/moonlight.webp" alt="" width="1536" height="660" loading="lazy"><div class="download-copy"><p class="eyebrow">Solpally · iPhone</p><h2>${lines(t.getTitle)}</h2><p>${escape(config.appStoreUrl ? t.live : t.pending)}</p>${config.appStoreUrl ? cta(t, true) : reservationForm(l)}<p class="small-note">${escape(t.platform)}</p>${config.appStoreUrl ? `<figure class="qr"><img src="/assets/app-store-qr.svg" alt="${escape(t.scan)}" width="152" height="152"><figcaption>${escape(t.scan)}</figcaption></figure>` : ""}</div></div></section>`;
+    return `<section class="get-app wrap" id="get-app" data-download-state="${config.appStoreUrl ? "live" : "coming-soon"}"><div class="download-panel"><img class="download-art" src="/assets/moonlight.webp" alt="" width="1536" height="660" loading="lazy"><div class="download-copy"><p class="eyebrow">Solpally · iOS / Android</p><h2>${lines(t.getTitle)}</h2><p>${escape(config.appStoreUrl ? t.live : t.reservation.pending)}</p>${config.appStoreUrl ? cta(t, true) : ""}${reservationForm(l)}${config.appStoreUrl ? `<figure class="qr"><img src="/assets/app-store-qr.svg" alt="${escape(t.scan)}" width="152" height="152"><figcaption>${escape(t.scan)}</figcaption></figure>` : ""}</div></div></section>`;
   }
   function home(l) {
     const t = content[l],
@@ -170,7 +176,7 @@ export function renderer(config, content, characters, legal) {
       )
       .join(
         "",
-      )}<meta property="og:image" content="${escape(seo.image.url)}"><meta property="og:image:width" content="${seo.image.width}"><meta property="og:image:height" content="${seo.image.height}"><meta property="og:image:alt" content="${escape(seo.image.alt)}"><meta name="twitter:card" content="${seo.twitterCard}"><meta name="twitter:title" content="${escape(seo.title)}"><meta name="twitter:description" content="${escape(seo.description)}"><meta name="twitter:image" content="${escape(seo.image.url)}"><meta name="twitter:image:alt" content="${escape(seo.image.alt)}"><meta name="theme-color" content="#fbfbf9"><link rel="icon" href="/assets/solpally-icon.png" sizes="128x128" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/styles.css">${seo.graph ? `<script type="application/ld+json">${jsonLd(seo.graph)}</script>` : ""}</head><body>${header(l, p)}${breadcrumb}${body}${footer(l)}${!config.appStoreUrl ? '<script src="/launch-notify.js" defer></script>' : ""}</body></html>`;
+      )}<meta property="og:image" content="${escape(seo.image.url)}"><meta property="og:image:width" content="${seo.image.width}"><meta property="og:image:height" content="${seo.image.height}"><meta property="og:image:alt" content="${escape(seo.image.alt)}"><meta name="twitter:card" content="${seo.twitterCard}"><meta name="twitter:title" content="${escape(seo.title)}"><meta name="twitter:description" content="${escape(seo.description)}"><meta name="twitter:image" content="${escape(seo.image.url)}"><meta name="twitter:image:alt" content="${escape(seo.image.alt)}"><meta name="theme-color" content="#fbfbf9"><link rel="icon" href="/assets/solpally-icon.png" sizes="128x128" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/styles.css">${seo.graph ? `<script type="application/ld+json">${jsonLd(seo.graph)}</script>` : ""}</head><body>${header(l, p)}${breadcrumb}${body}${footer(l)}<script src="/launch-notify.js" defer></script></body></html>`;
   }
   return {
     home,

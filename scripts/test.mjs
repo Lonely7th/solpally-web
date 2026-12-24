@@ -111,6 +111,8 @@ test("coming soon, live App Store links and QR, and switching back removes QR", 
     const home = await read(dir, `${prefix}index.html`);
     const privacy = await read(dir, `${prefix}privacy.html`);
     assert(home.includes('action="/api/launch-notify"'));
+    assert(home.includes('type="checkbox" name="platform" value="ios"'));
+    assert(home.includes('type="checkbox" name="platform" value="android"'));
     assert(home.includes(`href="/${prefix}privacy#launch-notifications"`));
     assert(privacy.includes('id="launch-notifications"'));
   }
@@ -119,8 +121,8 @@ test("coming soon, live App Store links and QR, and switching back removes QR", 
   const live = await read(dir, "ja/index.html");
   assert(live.includes(`href="${url}"`));
   assert(live.includes('data-download-state="live"'));
-  assert(!live.includes("/api/launch-notify"));
-  assert(!live.includes("/launch-notify.js"));
+  assert(live.includes('type="hidden" name="platform" value="android"'));
+  assert(!live.includes('name="platform" value="ios"'));
   assert((await read(dir, "assets/app-store-qr.svg")).includes("<svg"));
   await buildSite({ outputDir: dir, configOverrides: { appStoreUrl: "" } });
   await assert.rejects(access(path.join(dir, "assets/app-store-qr.svg")));

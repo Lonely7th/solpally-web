@@ -48,7 +48,7 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
   const reservationScripts = scripts.filter(([, attrs, body]) =>
     attrs.trim() === 'src="/launch-notify.js" defer' && body === "",
   );
-  assert.equal(reservationScripts.length, config.appStoreUrl ? 0 : 1, file);
+  assert.equal(reservationScripts.length, 1, file);
   const structuredData = scripts.filter((script) => !reservationScripts.includes(script));
   for (const [, attrs, body] of structuredData) {
     assert.equal(

@@ -5,6 +5,13 @@ for (const form of document.querySelectorAll("[data-launch-notify]")) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (button.disabled) return;
+    const fields = new FormData(form);
+    const platforms = fields.getAll("platform");
+    if (platforms.length === 0) {
+      status.textContent = form.dataset.platformMissing;
+      form.querySelector('[name="platform"]').focus();
+      return;
+    }
     button.disabled = true;
     status.textContent = form.dataset.sending;
 
@@ -12,7 +19,7 @@ for (const form of document.querySelectorAll("[data-launch-notify]")) {
       const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.elements.email.value }),
+        body: JSON.stringify({ reservationEmail: fields.get("email"), platforms }),
         signal: AbortSignal.timeout(10000),
       });
       if (response.status === 204) {

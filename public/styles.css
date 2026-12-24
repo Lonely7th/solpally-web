@@ -603,7 +603,20 @@ p {
   font-weight: 600;
 }
 
-.launch-form input {
+.launch-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.launch-form fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 16px 4px 0;
+}
+
+.launch-form input[type="email"] {
   min-width: 0;
   padding: 12px;
   border: 1px solid #767676;
