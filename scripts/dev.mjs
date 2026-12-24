@@ -23,13 +23,15 @@ createServer(async (req, res) => {
     const name = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
-    if (name.startsWith("/admin-api/")) {
+    if (name === "/api/launch-notify" || name.startsWith("/admin-api/")) {
       const target = new URL(
         process.env.ADMIN_DEV_API || "http://127.0.0.1:8367",
       );
       if (!["127.0.0.1", "localhost"].includes(target.hostname))
         throw Error("Development proxy must use a local backend");
-      target.pathname = "/v1/admin/" + name.slice("/admin-api/".length);
+      target.pathname = name === "/api/launch-notify"
+        ? "/v1/launch-notify"
+        : "/v1/admin/" + name.slice("/admin-api/".length);
       target.search = new URL(req.url, "http://localhost").search;
       const chunks = [];
       let size = 0;

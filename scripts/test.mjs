@@ -107,11 +107,20 @@ test("coming soon, live App Store links and QR, and switching back removes QR", 
     ),
   );
   await assert.rejects(access(path.join(dir, "assets/app-store-qr.svg")));
+  for (const prefix of ["", "zh-Hant/", "ja/"]) {
+    const home = await read(dir, `${prefix}index.html`);
+    const privacy = await read(dir, `${prefix}privacy.html`);
+    assert(home.includes('action="/api/launch-notify"'));
+    assert(home.includes(`href="/${prefix}privacy#launch-notifications"`));
+    assert(privacy.includes('id="launch-notifications"'));
+  }
   const url = "https://apps.apple.com/app/id6839961261";
   await buildSite({ outputDir: dir, configOverrides: { appStoreUrl: url } });
   const live = await read(dir, "ja/index.html");
   assert(live.includes(`href="${url}"`));
   assert(live.includes('data-download-state="live"'));
+  assert(!live.includes("/api/launch-notify"));
+  assert(!live.includes("/launch-notify.js"));
   assert((await read(dir, "assets/app-store-qr.svg")).includes("<svg"));
   await buildSite({ outputDir: dir, configOverrides: { appStoreUrl: "" } });
   await assert.rejects(access(path.join(dir, "assets/app-store-qr.svg")));

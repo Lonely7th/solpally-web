@@ -1,5 +1,18 @@
 {
   "en": {
+    "reservation": {
+      "button": "Notify me at launch",
+      "email": "Email address",
+      "purpose": "We’ll use your email to notify you when Solpally launches.",
+      "sending": "Submitting…",
+      "success": "You’re on the list. We’ll email you when Solpally launches.",
+      "limited": "Too many requests. Please try again in a minute.",
+      "invalid": "Please enter a valid email address.",
+      "error": "We couldn’t save your reservation. Please try again.",
+      "noscript": "Enable JavaScript to submit your reservation.",
+      "privacyTitle": "App launch notifications",
+      "privacyBody": "If you request a launch notification, Solpally Labs stores your email address and reservation date until we send the notification. We use these details for the launch notice and any necessary retries, then delete the reservation. To cancel or request deletion, contact"
+    },
     "language": "English",
     "title": "Your thoughts. A quiet companion.",
     "description": "A one-to-one space to talk with an AI companion. Meet distinct characters with rich backgrounds, complex personalities and their own way of listening.",
@@ -127,6 +140,19 @@
     "exploreMore": "Explore more characters"
   },
   "zh-Hant": {
+    "reservation": {
+      "button": "預約上線通知",
+      "email": "電子郵件地址",
+      "purpose": "我們會在 Solpally 正式上線時寄信通知你。",
+      "sending": "提交中…",
+      "success": "已收到預約。Solpally 上線時會寄信通知你。",
+      "limited": "提交過於頻繁，請稍待片刻再試。",
+      "invalid": "請輸入有效的電子郵件地址。",
+      "error": "暫時無法儲存預約，請再試一次。",
+      "noscript": "請啟用 JavaScript 以提交預約。",
+      "privacyTitle": "App 上線通知",
+      "privacyBody": "預約上線通知時，Solpally Labs 會保存你的電子郵件地址和預約日期，直至寄送上線通知。資料僅用於上線通知與必要的補寄，之後會刪除。你可以聯繫我們取消預約或要求刪除："
+    },
     "language": "繁體中文",
     "title": "有些心事，終於有地方說。",
     "description": "一個能安心傾訴的一對一 AI 陪伴空間。認識有著不同經歷、喜好、習慣、脾氣與價值觀的角色。",
@@ -254,6 +280,19 @@
     "exploreMore": "探索更多角色"
   },
   "ja": {
+    "reservation": {
+      "button": "リリース通知を受け取る",
+      "email": "メールアドレス",
+      "purpose": "Solpally の公開時にメールでお知らせします。",
+      "sending": "送信中…",
+      "success": "登録しました。公開時にメールでお知らせします。",
+      "limited": "リクエストが多すぎます。少し待ってからお試しください。",
+      "invalid": "有効なメールアドレスを入力してください。",
+      "error": "登録できませんでした。もう一度お試しください。",
+      "noscript": "登録するには JavaScript を有効にしてください。",
+      "privacyTitle": "アプリのリリース通知",
+      "privacyBody": "リリース通知に登録すると、Solpally Labs は通知の送信までメールアドレスと登録日を保存します。通知と必要な再送が完了した後にその情報を削除します。登録の取り消しや削除を希望する場合の連絡先："
+    },
     "language": "日本語",
     "title": "その想いを、話せる場所がある。",
     "description": "ひとりのAIの話し相手と、心のままに。経験も好みも習慣も、気質や価値観まで異なるキャラクターたちと出会えます。",

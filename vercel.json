@@ -7,6 +7,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/launch-notify",
+      "destination": "https://open.aibusgo.com:8467/v1/launch-notify"
+    },
+    {
       "source": "/admin-api/:path*",
       "destination": "https://open.aibusgo.com:8467/v1/admin/:path*"
     },

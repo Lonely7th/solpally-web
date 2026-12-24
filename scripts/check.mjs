@@ -45,16 +45,21 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
   }
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, file);
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
-  for (const [, attrs, body] of scripts) {
+  const reservationScripts = scripts.filter(([, attrs, body]) =>
+    attrs.trim() === 'src="/launch-notify.js" defer' && body === "",
+  );
+  assert.equal(reservationScripts.length, config.appStoreUrl ? 0 : 1, file);
+  const structuredData = scripts.filter((script) => !reservationScripts.includes(script));
+  for (const [, attrs, body] of structuredData) {
     assert.equal(
       attrs.trim(),
       'type="application/ld+json"',
-      "Only non-executable structured data is allowed",
+      "Unexpected public script",
     );
     assert(JSON.parse(body)["@graph"]);
   }
   const noindex = file === "404.html";
-  assert.equal(scripts.length, noindex ? 0 : 1, file);
+  assert.equal(structuredData.length, noindex ? 0 : 1, file);
   assert.equal(
     (html.match(/rel="canonical"/g) || []).length,
     noindex ? 0 : 1,

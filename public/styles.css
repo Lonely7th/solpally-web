@@ -591,6 +591,42 @@ p {
 .download-copy h2 {
   font-size: 38px;
 }
+
+.launch-form {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin: 16px 0;
+}
+
+.launch-form label {
+  font-weight: 600;
+}
+
+.launch-form input {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #767676;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.launch-form p {
+  margin: 0;
+}
+
+.launch-form a {
+  text-decoration: underline;
+}
+
+.launch-form button {
+  justify-self: start;
+  font: inherit;
+}
+
+.launch-form button:disabled {
+  opacity: 0.7;
+}
 .download-copy > .button {
   margin-top: 24px;
 }
