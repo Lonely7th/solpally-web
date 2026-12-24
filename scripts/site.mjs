@@ -46,9 +46,12 @@ export function renderer(config, content, characters, legal) {
     return `<form class="launch-form" method="post" action="/api/launch-notify" data-launch-notify data-platform-missing="${escape(t.platformMissing)}" ${messages}>
       ${config.appStoreUrl
         ? '<input type="hidden" name="platform" value="android">'
-        : `<fieldset><legend>${escape(t.platform)}</legend>
-          <label><input type="checkbox" name="platform" value="ios"> iOS</label>
-          <label><input type="checkbox" name="platform" value="android"> Android</label>
+        : `<fieldset class="launch-platforms">
+          <legend>${escape(t.platform)}</legend>
+          <div class="launch-platform-options">
+            <label class="launch-platform-option"><span>iOS</span><input type="checkbox" name="platform" value="ios"></label>
+            <label class="launch-platform-option"><span>Android</span><input type="checkbox" name="platform" value="android"></label>
+          </div>
         </fieldset>`}
       <label for="launch-email">${escape(t.email)}</label>
       <input id="launch-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="launch-purpose" required>

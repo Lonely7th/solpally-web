@@ -603,17 +603,59 @@ p {
   font-weight: 600;
 }
 
-.launch-form fieldset {
-  margin: 0;
+.launch-platforms {
+  min-inline-size: 0;
+  margin: 0 0 8px;
   padding: 0;
   border: 0;
 }
 
-.launch-form fieldset label {
-  display: inline-flex;
+.launch-platforms legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.launch-platform-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+  gap: 8px;
+}
+
+.launch-platform-option {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 4px 16px 4px 0;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #85857e;
+  border-radius: 12px;
+  background: var(--canvas);
+  cursor: pointer;
+}
+
+.launch-platform-option:hover {
+  border-color: var(--ink);
+}
+
+.launch-platform-option:has(:checked) {
+  border-color: var(--primary);
+  background: #fff1f3;
+}
+
+.launch-platform-option:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.launch-platform-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: inherit;
 }
 
 .launch-form input[type="email"] {
