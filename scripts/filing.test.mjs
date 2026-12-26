@@ -17,6 +17,14 @@ test("filing mode replaces marketing pages, preserves localized documents and re
       articles.set(file, (await read(file)).match(/<article[\s\S]*?<\/article>/)[0]);
     }
   }
+  for (const page of ["privacy", "terms"]) {
+    const file = `android/${page}.html`;
+    const html = await read(file);
+    assert(html.includes('lang="zh-Hans"'), file);
+    assert(html.includes("腾讯云短信"), file);
+    assert(html.includes("微信支付"), file);
+    articles.set(file, html.match(/<article[\s\S]*?<\/article>/)[0]);
+  }
   const result = await build(true);
   for (const file of result.files.filter(f => f.endsWith(".html") && !f.startsWith("admin"))) {
     const html = await read(file);

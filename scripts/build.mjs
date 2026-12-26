@@ -8,6 +8,7 @@ import { syncCharacters } from "./sync-characters.mjs";
 import { sitemapXml } from "./seo.mjs";
 import { filingPage, filingDocument } from "./filing.mjs";
 import { adminPage } from "./admin.mjs";
+import { androidLegalPage } from "./android-legal.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (name) =>
   JSON.parse(await readFile(path.join(root, name), "utf8"));
@@ -84,6 +85,8 @@ export async function buildSite({
     outputs.push(file);
   };
   await cp(path.join(root, "public"), dist, { recursive: true });
+  for (const kind of ["privacy", "terms"])
+    await put(`android/${kind}.html`, androidLegalPage(config, kind));
   for (const [file, title] of [
     ["admin.html", "管理员登录"],
     ["admin/overview.html", "数据概览"],
