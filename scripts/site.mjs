@@ -8,6 +8,13 @@ const socialPlatforms = [
   ["kuaishou", "Kuaishou (快手)"],
 ];
 
+const portraitSizes = {
+  hero: "(max-width: 430px) calc(53vw - 21px), (max-width: 700px) calc(53vw - 25px), (max-width: 1344px) calc(26.5vw - 29px), 323px",
+  catalog: "(max-width: 360px) calc(100vw - 40px), (max-width: 700px) calc(50vw - 24px), (max-width: 980px) calc(33.33vw - 35px), (max-width: 1180px) calc(25vw - 29px), (max-width: 1344px) calc(20vw - 26px), 244px",
+  profile: "(max-width: 430px) calc(100vw - 40px), (max-width: 700px) calc(100vw - 48px), (max-width: 980px) calc(50vw - 58px), (max-width: 1344px) calc(50vw - 72px), 600px",
+  feature: "(max-width: 700px) 90vw, 40vw",
+};
+
 export const escape = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -16,7 +23,7 @@ export const escape = (value) =>
         c
       ],
   );
-export function renderer(config, content, characters, legal) {
+export function renderer(config, content, characters, legal, imageSources) {
   const locales = Object.keys(content),
     prefix = (l) => (l === "en" ? "" : "/" + l);
   const link = (l, p = "") => (p ? prefix(l) + "/" + p : prefix(l) || "/");
@@ -35,15 +42,23 @@ export function renderer(config, content, characters, legal) {
   const cta = (t, primary = false, label) =>
     `<a class="button ${primary ? "primary" : "secondary"}" href="${escape(config.appStoreUrl || "#get-app")}">${escape(config.appStoreUrl ? (label || t.download) : t.reservation.button)}<span aria-hidden="true">↗</span></a>`;
   const characterHref = (l, c) => link(l, "characters/" + c.id);
-  function card(l, c, priority = false, summary = false) {
+  function responsiveImage(url, alt, width, height, sizes, priority = false) {
+    const srcset = imageSources.get(url);
+    const responsive = srcset ? ` srcset="${escape(srcset)}" sizes="${priority ? "" : "auto, "}${sizes}"` : "";
+    return `<img src="${escape(url)}"${responsive} alt="${escape(alt)}" width="${width}" height="${height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  }
+  function portrait(c, sizes, priority = false) {
+    return responsiveImage(c.image, c.name, 768, 1152, sizes, priority);
+  }
+  function card(l, c, sizes, priority = false, summary = false) {
     const t = content[l];
-    return `<a class="character-card" href="${characterHref(l, c)}" ${summary ? 'target="_blank" rel="noopener noreferrer"' : ""} aria-label="${escape(format(t.detailsLink, { name: c.name }) + (summary ? " (" + t.newTab + ")" : ""))}"><img src="${escape(c.image)}" alt="${escape(c.name)}" width="768" height="1152" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}><div class="pin-meta"><strong lang="${c.language}">${escape(c.name)}</strong><span>${escape(t.languageLabels[c.language])}</span>${summary ? `<p class="pin-description" lang="${c.language}">${escape(c.introduction)}</p>` : ""}</div></a>`;
+    return `<a class="character-card" href="${characterHref(l, c)}" ${summary ? 'target="_blank" rel="noopener noreferrer"' : ""} aria-label="${escape(format(t.detailsLink, { name: c.name }) + (summary ? " (" + t.newTab + ")" : ""))}">${portrait(c, sizes, priority)}<div class="pin-meta"><strong lang="${c.language}">${escape(c.name)}</strong><span>${escape(t.languageLabels[c.language])}</span>${summary ? `<p class="pin-description" lang="${c.language}">${escape(c.introduction)}</p>` : ""}</div></a>`;
   }
   function socialLinks(l, placement) {
     const t = content[l];
     const links = socialPlatforms.map(([id, name]) => {
       const label = `${name} (${t.newTab})`;
-      return `<a href="${escape(config.socialLinks[id])}" target="_blank" rel="noopener noreferrer" aria-label="${escape(label)}" title="${escape(name)}"><img src="/assets/social/${id}.svg" alt="" width="20" height="20"></a>`;
+      return `<a href="${escape(config.socialLinks[id])}" target="_blank" rel="noopener noreferrer" aria-label="${escape(label)}" title="${escape(name)}"><span class="social-icon"><img src="/assets/social/${id}.svg" alt="" width="18" height="18"></span></a>`;
     });
     return `<nav class="social-links social-links-${placement}" aria-label="${escape(t.socialMedia)}">${links.join("")}</nav>`;
   }
@@ -99,13 +114,13 @@ export function renderer(config, content, characters, legal) {
       hero = selection.slice(0, 3),
       person = characters.find((c) => c.language === l) || characters[0],
       depth = characters.find((c) => c.id === "onodera-rin") || characters[0];
-    return `<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow">${escape(t.eyebrow)}</p><h1>${lines(t.hero)}</h1><p class="lead">${escape(t.intro)}</p><div class="actions">${cta(t)}<a class="text-link" href="${link(l, "characters")}">${escape(t.explore)} <span aria-hidden="true">→</span></a></div><p class="small-note">${escape(t.aiNotice)}</p></div><div class="hero-pins">${hero.map((c, i) => `<div class="hero-pin pin-${i}">${card(l, c, i === 0)}</div>`).join("")}${!hero.length ? '<img src="/assets/brand-moon.webp" alt="" width="512" height="512">' : ""}</div></section>
- <section class="feature wrap" id="privacy"><div class="conversation-sample"><p class="sample-label">${escape(t.exampleNote)}</p><blockquote class="bubble user">${escape(t.privacyQuote)}</blockquote>${person ? `<div class="sample-person"><img src="${escape(person.avatar)}" alt="" width="40" height="40"><span lang="${person.language}">${escape(person.name)}</span></div>` : ""}<blockquote class="bubble friend">${escape(t.privacyReply)}</blockquote><span class="sample-end" aria-hidden="true">•••</span></div><div class="feature-copy"><p class="eyebrow">01 / Solpally</p><h2>${escape(t.privacyTitle)}</h2><p>${escape(t.privacyBody)}</p><a class="text-link" href="${link(l, "privacy")}">${escape(t.privacyLink)} →</a><p class="small-note">${escape(t.privacyNote)}</p></div></section>
- <section class="feature reverse wrap" id="experience"><div class="one-visual">${person ? `<img src="${escape(person.image)}" alt="${escape(person.name)}" width="768" height="1152" loading="lazy"><span class="one-name" lang="${person.language}">${escape(person.name)}</span>` : ""}<span class="one-number" aria-hidden="true">1:1</span></div><div class="feature-copy"><p class="eyebrow">02 / Solpally</p><h2>${lines(t.oneTitle)}</h2><p>${escape(t.oneBody)}</p><p class="small-note">${escape(t.oneNote)}</p>${cta(t)}</div></section>
- <section class="characters-section wrap" id="characters"><div class="section-heading"><div><p class="eyebrow">03 / Solpally</p><h2>${lines(t.characters)}</h2></div><div><p>${escape(t.characterIntro)}</p><a class="text-link" href="${link(l, "characters")}">${escape(t.allCharacters)} →</a></div></div><div class="character-grid home-grid">${selection.map((c) => card(l, c)).join("")}</div>${showcaseCta(t)}</section>
+    return `<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow">${escape(t.eyebrow)}</p><h1>${lines(t.hero)}</h1><p class="lead">${escape(t.intro)}</p><div class="actions">${cta(t)}<a class="text-link" href="${link(l, "characters")}">${escape(t.explore)} <span aria-hidden="true">→</span></a></div><p class="small-note">${escape(t.aiNotice)}</p></div><div class="hero-pins">${hero.map((c, i) => `<div class="hero-pin pin-${i}">${card(l, c, portraitSizes.hero, i === 0)}</div>`).join("")}${!hero.length ? '<img src="/assets/brand-moon.webp" alt="" width="512" height="512">' : ""}</div></section>
+ <section class="feature wrap" id="privacy"><div class="conversation-sample"><p class="sample-label">${escape(t.exampleNote)}</p><blockquote class="bubble user">${escape(t.privacyQuote)}</blockquote>${person ? `<div class="sample-person">${responsiveImage(person.avatar, "", 40, 40, "40px")}<span lang="${person.language}">${escape(person.name)}</span></div>` : ""}<blockquote class="bubble friend">${escape(t.privacyReply)}</blockquote><span class="sample-end" aria-hidden="true">•••</span></div><div class="feature-copy"><p class="eyebrow">01 / Solpally</p><h2>${escape(t.privacyTitle)}</h2><p>${escape(t.privacyBody)}</p><a class="text-link" href="${link(l, "privacy")}">${escape(t.privacyLink)} →</a><p class="small-note">${escape(t.privacyNote)}</p></div></section>
+ <section class="feature reverse wrap" id="experience"><div class="one-visual">${person ? `${portrait(person, portraitSizes.feature)}<span class="one-name" lang="${person.language}">${escape(person.name)}</span>` : ""}<span class="one-number" aria-hidden="true">1:1</span></div><div class="feature-copy"><p class="eyebrow">02 / Solpally</p><h2>${lines(t.oneTitle)}</h2><p>${escape(t.oneBody)}</p><p class="small-note">${escape(t.oneNote)}</p>${cta(t)}</div></section>
+ <section class="characters-section wrap" id="characters"><div class="section-heading"><div><p class="eyebrow">03 / Solpally</p><h2>${lines(t.characters)}</h2></div><div><p>${escape(t.characterIntro)}</p><a class="text-link" href="${link(l, "characters")}">${escape(t.allCharacters)} →</a></div></div><div class="character-grid home-grid">${selection.map((c) => card(l, c, "(max-width: 700px) 50vw, 410px")).join("")}</div>${showcaseCta(t)}</section>
  <section class="feature depth wrap"><div class="depth-visual">${
    depth
-     ? `<a href="${characterHref(l, depth)}" class="depth-portrait"><img src="${escape(depth.image)}" alt="${escape(depth.name)}" width="768" height="1152" loading="lazy"><span lang="${depth.language}">${escape(depth.name)}</span></a><div class="personality-note"><span>${escape(t.exampleLabel)}</span><p lang="${depth.language}">${escape(
+     ? `<a href="${characterHref(l, depth)}" class="depth-portrait">${portrait(depth, portraitSizes.feature)}<span lang="${depth.language}">${escape(depth.name)}</span></a><div class="personality-note"><span>${escape(t.exampleLabel)}</span><p lang="${depth.language}">${escape(
          Array.from(
            depth.sections.find((s) => s.id === "core")?.body ||
              depth.introduction,
@@ -121,12 +136,12 @@ export function renderer(config, content, characters, legal) {
   }
   function catalog(l) {
     const t = content[l];
-    return `<main id="main"><section class="catalog wrap"><div class="catalog-heading"><p class="eyebrow">Solpally</p><h1>${lines(t.browseTitle)}</h1><p class="lead">${escape(t.browseIntro)}</p></div><div class="character-grid catalog-grid">${characters.map((c, i) => card(l, c, i < 2, true)).join("") || `<p>${escape(t.empty)}</p>`}</div>${showcaseCta(t)}<p class="small-note catalog-note">${escape(t.catalogNote)}</p><p class="small-note">${escape(t.nativeNote)}</p></section>${getApp(l)}</main>`;
+    return `<main id="main"><section class="catalog wrap"><div class="catalog-heading"><p class="eyebrow">Solpally</p><h1>${lines(t.browseTitle)}</h1><p class="lead">${escape(t.browseIntro)}</p></div><div class="character-grid catalog-grid">${characters.map((c, i) => card(l, c, portraitSizes.catalog, i < 2, true)).join("") || `<p>${escape(t.empty)}</p>`}</div>${showcaseCta(t)}<p class="small-note catalog-note">${escape(t.catalogNote)}</p><p class="small-note">${escape(t.nativeNote)}</p></section>${getApp(l)}</main>`;
   }
   function profile(l, c) {
     const t = content[l],
       back = "characters";
-    return `<main id="main"><section class="profile wrap"><a class="text-link back-link" href="${link(l, back)}">← ${escape(t.backCatalog)}</a><div class="profile-layout"><div class="profile-image"><img src="${escape(c.image)}" alt="${escape(c.name)}" width="768" height="1152" fetchpriority="high"></div><div class="profile-copy"><p class="eyebrow">Solpally · ${escape(t.profileTitle)}</p><h1 lang="${c.language}">${escape(c.name)}</h1><p class="identity" lang="${c.language}">${c.age ? escape(c.language === "ja" ? c.age + "歳" : c.language === "zh-Hant" ? c.age + " 歲" : c.age + " years old") : ""}${c.occupation ? " · " + escape(c.occupation) : ""}</p><span class="language-pill">${escape(t.defaultLanguage)} · ${escape(t.languageLabels[c.language])}</span><p class="profile-intro" lang="${c.language}">${escape(c.introduction)}</p>${cta(t, false, t.profileDownload)}<p class="small-note">${escape(t.catalogNote)}</p></div></div><div class="biography" lang="${c.language}">${c.sections
+    return `<main id="main"><section class="profile wrap"><a class="text-link back-link" href="${link(l, back)}">← ${escape(t.backCatalog)}</a><div class="profile-layout"><div class="profile-image">${portrait(c, portraitSizes.profile, true)}</div><div class="profile-copy"><p class="eyebrow">Solpally · ${escape(t.profileTitle)}</p><h1 lang="${c.language}">${escape(c.name)}</h1><p class="identity" lang="${c.language}">${c.age ? escape(c.language === "ja" ? c.age + "歳" : c.language === "zh-Hant" ? c.age + " 歲" : c.age + " years old") : ""}${c.occupation ? " · " + escape(c.occupation) : ""}</p><span class="language-pill">${escape(t.defaultLanguage)} · ${escape(t.languageLabels[c.language])}</span><p class="profile-intro" lang="${c.language}">${escape(c.introduction)}</p>${cta(t, false, t.profileDownload)}<p class="small-note">${escape(t.catalogNote)}</p></div></div><div class="biography" lang="${c.language}">${c.sections
       .map(
         (s) =>
           `<section id="${escape(s.id)}"><h2>${escape(s.title)}</h2>${s.body

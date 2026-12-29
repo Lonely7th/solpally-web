@@ -9,6 +9,7 @@ import { sitemapXml } from "./seo.mjs";
 import { filingPage, filingDocument } from "./filing.mjs";
 import { adminPage } from "./admin.mjs";
 import { androidLegalPage } from "./android-legal.mjs";
+import { buildCharacterImages } from "./character-images.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (name) =>
   JSON.parse(await readFile(path.join(root, name), "utf8"));
@@ -63,8 +64,7 @@ export async function buildSite({
       return [l, { ...marketing[l], ...legal.locales[l] }];
     }),
   );
-  const r = renderer(config, content, characters, legal),
-    dist = path.resolve(outputDir),
+  const dist = path.resolve(outputDir),
     outputs = [],
     urls = [];
   await mkdir(dist, { recursive: true });
@@ -84,7 +84,12 @@ export async function buildSite({
     await writeFile(dest, value);
     outputs.push(file);
   };
-  await cp(path.join(root, "public"), dist, { recursive: true });
+  const publicDir = path.join(root, "public");
+  await cp(publicDir, dist, { recursive: true });
+  const imageSources = config.filingMode
+    ? new Map()
+    : await buildCharacterImages(characters, publicDir, put);
+  const r = renderer(config, content, characters, legal, imageSources);
   for (const kind of ["privacy", "terms"])
     await put(`android/${kind}.html`, androidLegalPage(config, kind));
   for (const [file, title] of [
@@ -184,7 +189,7 @@ export async function buildSite({
   }
   await writeFile(
     path.join(dist, ".generated-files.json"),
-    JSON.stringify(outputs),
+    JSON.stringify(outputs.toSorted()),
   );
   console.log(
     `Built ${urls.length} localized pages (${characters.length} showcased characters).`,

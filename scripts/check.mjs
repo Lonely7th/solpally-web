@@ -103,8 +103,11 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
   }
   if (!androidLegal && file.endsWith("terms.html"))
     assert(html.includes(`datetime="${legal.updatedAt}"`));
-  for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    const href = m[1].replaceAll("&amp;", "&");
+  const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  for (const [, srcset] of html.matchAll(/\bsrcset="([^"]+)"/g))
+    links.push(...srcset.split(",").map((candidate) => candidate.trim().split(/\s+/)[0]));
+  for (const link of links) {
+    const href = link.replaceAll("&amp;", "&");
     if (
       !href.startsWith("/") &&
       !href.startsWith("#") &&
