@@ -47,10 +47,17 @@ export function renderer(config, content, characters, legal) {
     });
     return `<nav class="social-links social-links-${placement}" aria-label="${escape(t.socialMedia)}">${links.join("")}</nav>`;
   }
+  function languageMenu(l, p) {
+    const t = content[l];
+    const choices = locales.map((code) =>
+      `<a lang="${code}" hreflang="${code}" href="${link(code, p)}"${code === l ? ' aria-current="true"' : ""}>${escape(content[code].language)}</a>`,
+    );
+    return `<details class="language-menu" name="header-menu"><summary aria-label="${escape(`${t.languageMenu} (${t.language})`)}">${escape(t.language)}</summary><nav class="language-options" aria-label="${escape(t.languageMenu)}">${choices.join("")}</nav></details>`;
+  }
   function header(l, p) {
     const t = content[l];
     const nav = `<a href="${link(l)}" ${!p ? 'aria-current="page"' : ""}>${escape(t.home)}</a><a href="${link(l, "characters")}" ${p.startsWith("characters") ? 'aria-current="page"' : ""}>${escape(t.navCharacters)}</a><a href="${link(l)}#experience">${escape(t.navHow)}</a><a href="${link(l, "support")}" ${p === "support" ? 'aria-current="page"' : ""}>${escape(t.support)}</a>`;
-    return `<a class="skip" href="#main">${escape(t.skip)}</a><header class="header"><div class="nav-wrap"><a class="brand" href="${link(l)}"><img src="/assets/solpally-icon.png" alt="" width="42" height="42">Solpally</a><nav class="desktop-nav" aria-label="${escape(t.menu)}">${nav}</nav><div class="nav-actions"><nav class="languages" aria-label="Language">${locales.map((code) => `<a lang="${code}" href="${link(code, p)}" ${code === l ? 'aria-current="true"' : ""}>${escape(content[code].language)}</a>`).join("")}</nav>${cta(t, true)}${socialLinks(l, "desktop")}</div><details class="mobile-nav"><summary>${escape(t.menu)}<span aria-hidden="true">＋</span></summary><nav aria-label="${escape(t.menu)}">${nav}</nav>${socialLinks(l, "mobile")}</details></div></header>`;
+    return `<a class="skip" href="#main">${escape(t.skip)}</a><header class="header"><div class="nav-wrap"><a class="brand" href="${link(l)}"><img src="/assets/solpally-icon.png" alt="" width="42" height="42">Solpally</a><nav class="desktop-nav" aria-label="${escape(t.menu)}">${nav}</nav><div class="nav-actions">${socialLinks(l, "desktop")}${languageMenu(l, p)}</div><details class="mobile-nav" name="header-menu"><summary>${escape(t.menu)}<span aria-hidden="true">＋</span></summary><nav aria-label="${escape(t.menu)}">${nav}</nav>${socialLinks(l, "mobile")}</details></div></header>`;
   }
   function footer(l) {
     const t = content[l];
