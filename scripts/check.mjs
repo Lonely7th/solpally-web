@@ -44,11 +44,12 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
     continue;
   }
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, file);
+  const androidLegal = file === "android/privacy.html" || file === "android/terms.html";
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
   const reservationScripts = scripts.filter(([, attrs, body]) =>
     attrs.trim() === 'src="/launch-notify.js" defer' && body === "",
   );
-  assert.equal(reservationScripts.length, 1, file);
+  assert.equal(reservationScripts.length, androidLegal ? 0 : 1, file);
   const structuredData = scripts.filter((script) => !reservationScripts.includes(script));
   for (const [, attrs, body] of structuredData) {
     assert.equal(
@@ -59,13 +60,15 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
     assert(JSON.parse(body)["@graph"]);
   }
   const noindex = file === "404.html";
-  assert.equal(structuredData.length, noindex ? 0 : 1, file);
+  assert.equal(structuredData.length, noindex || androidLegal ? 0 : 1, file);
   assert.equal(
     (html.match(/rel="canonical"/g) || []).length,
     noindex ? 0 : 1,
     file,
   );
-  if (!noindex) {
+  if (androidLegal) {
+    assert(html.includes('<html lang="zh-Hans">'), file);
+  } else if (!noindex) {
     assert(html.includes('name="twitter:card"'));
     assert.equal((html.match(/rel="alternate" hreflang=/g) || []).length, 4);
   }
@@ -78,15 +81,17 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
     !html.includes("api.solpally.com") && !html.includes("open.aibusgo.com"),
     file,
   );
-  assert(
-    html.includes(
-      `data-download-state="${config.appStoreUrl ? "live" : "coming-soon"}"`,
-    ),
-    file,
-  );
+  if (!androidLegal) {
+    assert(
+      html.includes(
+        `data-download-state="${config.appStoreUrl ? "live" : "coming-soon"}"`,
+      ),
+      file,
+    );
+  }
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(ids.length, new Set(ids).size, "Duplicate ID: " + file);
-  if (file.endsWith("privacy.html")) {
+  if (!androidLegal && file.endsWith("privacy.html")) {
     assert(html.includes(`datetime="${legal.updatedAt}"`));
     for (const provider of [
       "https://expo.dev/privacy",
@@ -96,7 +101,7 @@ for (const file of result.files.filter((f) => f.endsWith(".html"))) {
     ])
       assert(html.includes(`href="${provider}"`));
   }
-  if (file.endsWith("terms.html"))
+  if (!androidLegal && file.endsWith("terms.html"))
     assert(html.includes(`datetime="${legal.updatedAt}"`));
   for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const href = m[1].replaceAll("&amp;", "&");

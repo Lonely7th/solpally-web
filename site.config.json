@@ -6,6 +6,13 @@
   "appStoreUrl": "",
   "apiUrl": "https://open.aibusgo.com:8467",
   "updatedAt": "2026-12-05",
+  "socialLinks": {
+    "youtube": "https://youtube.com/@solpally?si=BAUCByunovhz-lBy",
+    "instagram": "https://www.instagram.com/solpally?jplx=MWh4aGthNGs2cXlydA%3D%3D&utm_source=qr",
+    "x": "https://x.com/solpally?s=11",
+    "douyin": "https://www.douyin.com/user/MS4wLjABAAAAxzK1-jQjpaO_XBAhs2ywGPckMIENsnTNo0k_4-PmXZ4",
+    "kuaishou": "https://v.kuaishou.com/KS7wI1I9"
+  },
   "featuredCharacterIds": [
     "onodera-rin",
     "noah",

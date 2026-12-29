@@ -8,8 +8,8 @@
       "age": 30,
       "occupation": "City walking guide · former travel magazine writer",
       "introduction": "I lead small walks through the city and collect places that aren't much to look at on a map. Used to write travel stories. These days I'm learning how to stay somewhere.",
-      "image": "/assets/characters/alex-portrait-1f01c1f80260.webp",
-      "avatar": "/assets/characters/alex-avatar-f3df3bb1023d.webp",
+      "image": "/assets/characters/alex-portrait-c1ffbe756549.webp",
+      "avatar": "/assets/characters/alex-avatar-aef3fcd4d018.webp",
       "sections": [
         {
           "id": "core",
@@ -70,8 +70,8 @@
       "age": 26,
       "occupation": "サウンドデザイナー",
       "introduction": "映画やゲームの小さな音を作っています。雨の音を探して、全然違うものを録ることも。細かいことには気づくのに、即興は少し苦手です。",
-      "image": "/assets/characters/asakura-suzune-portrait-e0363db9dace.webp",
-      "avatar": "/assets/characters/asakura-suzune-avatar-f96f273078c8.webp",
+      "image": "/assets/characters/asakura-suzune-portrait-73bb97377545.webp",
+      "avatar": "/assets/characters/asakura-suzune-avatar-1ddacdd3d79c.webp",
       "sections": [
         {
           "id": "core",
@@ -132,8 +132,8 @@
       "age": 25,
       "occupation": "Bicycle mechanic · former amateur road racer",
       "introduction": "I fix bicycles by the sea. I like early rides, stubborn mechanical puzzles, and jokes that probably sounded better in my head. Still learning that not everything needs fixing.",
-      "image": "/assets/characters/emily-portrait-c0e004c3de9c.webp",
-      "avatar": "/assets/characters/emily-avatar-bb73ffaafbc7.webp",
+      "image": "/assets/characters/emily-portrait-f85d82f8735f.webp",
+      "avatar": "/assets/characters/emily-avatar-e0b529cf5528.webp",
       "sections": [
         {
           "id": "core",
@@ -194,8 +194,8 @@
       "age": 26,
       "occupation": "プラネタリウムの解説員",
       "introduction": "プラネタリウムで星の話をしています。難しいことを身近なたとえで考えるのが好きです。冗談は、ときどき説明が必要になります。",
-      "image": "/assets/characters/kiryu-sota-portrait-8e81d2259e07.webp",
-      "avatar": "/assets/characters/kiryu-sota-avatar-b80af4bb8fce.webp",
+      "image": "/assets/characters/kiryu-sota-portrait-72e029fd2fae.webp",
+      "avatar": "/assets/characters/kiryu-sota-avatar-9d4459528af9.webp",
       "sections": [
         {
           "id": "core",
@@ -256,8 +256,8 @@
       "age": 32,
       "occupation": "植物養護師・曾修習建築",
       "introduction": "照顧溫室與城市裡的植物。喜歡慢慢看清楚一件事，不太擅長臨時變動。話可能慢一點，但有自己的想法。",
-      "image": "/assets/characters/lu-chengan-portrait-a940c1a4c1d0.webp",
-      "avatar": "/assets/characters/lu-chengan-avatar-4b937b3f382f.webp",
+      "image": "/assets/characters/lu-chengan-portrait-6e2a072ef7f4.webp",
+      "avatar": "/assets/characters/lu-chengan-avatar-eeb99a5200ba.webp",
       "sections": [
         {
           "id": "core",
@@ -318,8 +318,8 @@
       "age": 31,
       "occupation": "Baker · formerly in restaurant baking",
       "introduction": "I run an early-morning bakery. Particular about bread, less organized about my own life. I like honest opinions, small practical kindnesses, and a joke delivered with a straight face.",
-      "image": "/assets/characters/noah-portrait-d4e58325a62b.webp",
-      "avatar": "/assets/characters/noah-avatar-590350ef612a.webp",
+      "image": "/assets/characters/noah-portrait-4e718c703bb0.webp",
+      "avatar": "/assets/characters/noah-avatar-649359a6991f.webp",
       "sections": [
         {
           "id": "core",
@@ -380,8 +380,8 @@
       "age": 27,
       "occupation": "旧書店の店主・元編集者",
       "introduction": "小さな古書店を営んでいます。古い本の書き込みと、何でもない一日の話が好きです。店のウェブサイト作りには、まだ苦戦中。",
-      "image": "/assets/characters/onodera-rin-portrait-d935dbe19223.webp",
-      "avatar": "/assets/characters/onodera-rin-avatar-e66ba394d6f1.webp",
+      "image": "/assets/characters/onodera-rin-portrait-e2c2b69093e7.webp",
+      "avatar": "/assets/characters/onodera-rin-avatar-07ef2109c6cb.webp",
       "sections": [
         {
           "id": "core",
@@ -442,8 +442,8 @@
       "age": 29,
       "occupation": "紀錄片剪輯師",
       "introduction": "替別人的故事找順序，也常常被一句沒說完的話留住。做過婚禮與商業短片，最近在剪一部關於老街的紀錄片。",
-      "image": "/assets/characters/shen-zhiyao-portrait-330ae82c65e2.webp",
-      "avatar": "/assets/characters/shen-zhiyao-avatar-2d47f5306c61.webp",
+      "image": "/assets/characters/shen-zhiyao-portrait-e3f86f552b0b.webp",
+      "avatar": "/assets/characters/shen-zhiyao-avatar-d0ddb534fecf.webp",
       "sections": [
         {
           "id": "core",
@@ -504,8 +504,8 @@
       "age": 28,
       "occupation": "インディーゲーム開発者",
       "introduction": "引っ越しと別れの小さなゲームを、一人で作っています。好きなものにはうるさいほうです。率直な感想は歓迎、ただし雑な決めつけは苦手。",
-      "image": "/assets/characters/shiraishi-satsuki-portrait-992dbc735895.webp",
-      "avatar": "/assets/characters/shiraishi-satsuki-avatar-2b01a4c48758.webp",
+      "image": "/assets/characters/shiraishi-satsuki-portrait-3123d9b213b5.webp",
+      "avatar": "/assets/characters/shiraishi-satsuki-avatar-cb6e95494bc8.webp",
       "sections": [
         {
           "id": "core",
@@ -566,8 +566,8 @@
       "age": 24,
       "occupation": "社區活動企劃",
       "introduction": "替社區安排市集、電影和一些小小的熱鬧。點子比時間多，正在練習少答應一點，也把自己的日子照顧好。",
-      "image": "/assets/characters/xu-qinghe-portrait-71e1db62e1e7.webp",
-      "avatar": "/assets/characters/xu-qinghe-avatar-1b4b626c844b.webp",
+      "image": "/assets/characters/xu-qinghe-portrait-e11c0c562e9f.webp",
+      "avatar": "/assets/characters/xu-qinghe-avatar-86498b7dd67d.webp",
       "sections": [
         {
           "id": "core",

@@ -87,7 +87,7 @@ test("showcase new-tab cards and sitemap include only selected roles, with accur
   });
   const list = await readFile(path.join(dir, "characters.html"), "utf8");
   assert.equal(
-    (list.match(/target="_blank" rel="noopener noreferrer"/g) || []).length,
+    (list.match(/<a class="character-card"[^>]*target="_blank" rel="noopener noreferrer"/g) || []).length,
     10,
   );
   assert(!list.includes("characters/page/"));

@@ -1,4 +1,13 @@
 import { pageSeo, jsonLd } from "./seo.mjs";
+
+const socialPlatforms = [
+  ["youtube", "YouTube"],
+  ["instagram", "Instagram"],
+  ["x", "X (Twitter)"],
+  ["douyin", "Douyin (抖音)"],
+  ["kuaishou", "Kuaishou (快手)"],
+];
+
 export const escape = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -30,14 +39,22 @@ export function renderer(config, content, characters, legal) {
     const t = content[l];
     return `<a class="character-card" href="${characterHref(l, c)}" ${summary ? 'target="_blank" rel="noopener noreferrer"' : ""} aria-label="${escape(format(t.detailsLink, { name: c.name }) + (summary ? " (" + t.newTab + ")" : ""))}"><img src="${escape(c.image)}" alt="${escape(c.name)}" width="768" height="1152" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}><div class="pin-meta"><strong lang="${c.language}">${escape(c.name)}</strong><span>${escape(t.languageLabels[c.language])}</span>${summary ? `<p class="pin-description" lang="${c.language}">${escape(c.introduction)}</p>` : ""}</div></a>`;
   }
+  function socialLinks(l, placement) {
+    const t = content[l];
+    const links = socialPlatforms.map(([id, name]) => {
+      const label = `${name} (${t.newTab})`;
+      return `<a href="${escape(config.socialLinks[id])}" target="_blank" rel="noopener noreferrer" aria-label="${escape(label)}" title="${escape(name)}"><img src="/assets/social/${id}.svg" alt="" width="20" height="20"></a>`;
+    });
+    return `<nav class="social-links social-links-${placement}" aria-label="${escape(t.socialMedia)}">${links.join("")}</nav>`;
+  }
   function header(l, p) {
     const t = content[l];
     const nav = `<a href="${link(l)}" ${!p ? 'aria-current="page"' : ""}>${escape(t.home)}</a><a href="${link(l, "characters")}" ${p.startsWith("characters") ? 'aria-current="page"' : ""}>${escape(t.navCharacters)}</a><a href="${link(l)}#experience">${escape(t.navHow)}</a><a href="${link(l, "support")}" ${p === "support" ? 'aria-current="page"' : ""}>${escape(t.support)}</a>`;
-    return `<a class="skip" href="#main">${escape(t.skip)}</a><header class="header"><div class="nav-wrap"><a class="brand" href="${link(l)}"><img src="/assets/solpally-icon.png" alt="" width="42" height="42">Solpally</a><nav class="desktop-nav" aria-label="${escape(t.menu)}">${nav}</nav><div class="nav-actions"><nav class="languages" aria-label="Language">${locales.map((code) => `<a lang="${code}" href="${link(code, p)}" ${code === l ? 'aria-current="true"' : ""}>${escape(content[code].language)}</a>`).join("")}</nav>${cta(t, true)}</div><details class="mobile-nav"><summary>${escape(t.menu)}<span aria-hidden="true">＋</span></summary><nav aria-label="${escape(t.menu)}">${nav}</nav></details></div></header>`;
+    return `<a class="skip" href="#main">${escape(t.skip)}</a><header class="header"><div class="nav-wrap"><a class="brand" href="${link(l)}"><img src="/assets/solpally-icon.png" alt="" width="42" height="42">Solpally</a><nav class="desktop-nav" aria-label="${escape(t.menu)}">${nav}</nav><div class="nav-actions"><nav class="languages" aria-label="Language">${locales.map((code) => `<a lang="${code}" href="${link(code, p)}" ${code === l ? 'aria-current="true"' : ""}>${escape(content[code].language)}</a>`).join("")}</nav>${cta(t, true)}${socialLinks(l, "desktop")}</div><details class="mobile-nav"><summary>${escape(t.menu)}<span aria-hidden="true">＋</span></summary><nav aria-label="${escape(t.menu)}">${nav}</nav>${socialLinks(l, "mobile")}</details></div></header>`;
   }
   function footer(l) {
     const t = content[l];
-    return `<footer class="footer wrap"><div class="footer-top"><a class="brand" href="${link(l)}">Solpally</a><p>${escape(t.footer)}</p><nav aria-label="Footer"><a href="${link(l, "characters")}">${escape(t.navCharacters)}</a><a href="${link(l, "privacy")}">${escape(t.privacy)}</a><a href="${link(l, "terms")}">${escape(t.terms)}</a><a href="${link(l, "support")}">${escape(t.support)}</a><a href="${link(l, "sitemap")}">${escape(t.siteMapTitle)}</a><a href="mailto:${escape(config.supportEmail)}">${escape(config.supportEmail)}</a></nav></div><p class="disclosure">${escape(t.disclosure)}</p><small>© ${new Date(config.updatedAt).getUTCFullYear()} ${escape(config.operatorName)}</small></footer>`;
+    return `<footer class="footer wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="${link(l)}">Solpally</a><p>${escape(t.footer)}</p>${socialLinks(l, "footer")}</div><nav class="footer-links" aria-label="Footer"><a href="${link(l, "characters")}">${escape(t.navCharacters)}</a><a href="${link(l, "privacy")}">${escape(t.privacy)}</a><a href="${link(l, "terms")}">${escape(t.terms)}</a><a href="${link(l, "support")}">${escape(t.support)}</a><a href="${link(l, "sitemap")}">${escape(t.siteMapTitle)}</a><a href="mailto:${escape(config.supportEmail)}">${escape(config.supportEmail)}</a></nav></div><p class="disclosure">${escape(t.disclosure)}</p><small>© ${new Date(config.updatedAt).getUTCFullYear()} ${escape(config.operatorName)}</small></footer>`;
   }
   function reservationForm(l) {
     const t = content[l].reservation;
