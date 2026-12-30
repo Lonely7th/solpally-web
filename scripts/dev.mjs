@@ -3,6 +3,8 @@ import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { buildSite } from "./build.mjs";
+import config from "../site.config.json" with { type: "json" };
+import { languageResponse } from "./language-routing.mjs";
 await buildSite({ sync: true });
 
 const root = path.resolve(fileURLToPath(new URL("../dist/", import.meta.url)));
@@ -20,9 +22,15 @@ const mime = {
 const port = Number(process.env.PORT || 4317);
 createServer(async (req, res) => {
   try {
-    const name = decodeURIComponent(
-      new URL(req.url, "http://localhost").pathname,
-    );
+    const url = new URL(req.url, "http://localhost");
+    if (url.pathname === "/") {
+      const response = languageResponse(url, req.method, new Headers(req.headers), config.filingMode);
+      if (response) {
+        res.writeHead(response.status, Object.fromEntries(response.headers)).end();
+        return;
+      }
+    }
+    const name = decodeURIComponent(url.pathname);
     if (name === "/api/launch-notify" || name.startsWith("/admin-api/")) {
       const target = new URL(
         process.env.ADMIN_DEV_API || "http://127.0.0.1:8367",
@@ -32,7 +40,7 @@ createServer(async (req, res) => {
       target.pathname = name === "/api/launch-notify"
         ? "/v1/launch-notify"
         : "/v1/admin/" + name.slice("/admin-api/".length);
-      target.search = new URL(req.url, "http://localhost").search;
+      target.search = url.search;
       const chunks = [];
       let size = 0;
       for await (const chunk of req) {

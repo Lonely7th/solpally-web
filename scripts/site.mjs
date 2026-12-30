@@ -1,4 +1,5 @@
 import { pageSeo, jsonLd } from "./seo.mjs";
+import { languageChoiceUrl, localePath as link } from "./language-routing.mjs";
 
 const socialPlatforms = [
   ["youtube", "YouTube"],
@@ -24,9 +25,7 @@ export const escape = (value) =>
       ],
   );
 export function renderer(config, content, characters, legal, imageSources) {
-  const locales = Object.keys(content),
-    prefix = (l) => (l === "en" ? "" : "/" + l);
-  const link = (l, p = "") => (p ? prefix(l) + "/" + p : prefix(l) || "/");
+  const locales = Object.keys(content);
   const format = (s, values) =>
     Object.entries(values).reduce(
       (s, [k, v]) => s.replaceAll("{" + k + "}", v),
@@ -65,7 +64,7 @@ export function renderer(config, content, characters, legal, imageSources) {
   function languageMenu(l, p) {
     const t = content[l];
     const choices = locales.map((code) =>
-      `<a lang="${code}" hreflang="${code}" href="${link(code, p)}"${code === l ? ' aria-current="true"' : ""}>${escape(content[code].language)}</a>`,
+      `<a lang="${code}" rel="nofollow" href="${escape(languageChoiceUrl(code, p))}"${code === l ? ' aria-current="true"' : ""}>${escape(content[code].language)}</a>`,
     );
     return `<details class="language-menu" name="header-menu"><summary aria-label="${escape(`${t.languageMenu} (${t.language})`)}">${escape(t.language)}</summary><nav class="language-options" aria-label="${escape(t.languageMenu)}">${choices.join("")}</nav></details>`;
   }
