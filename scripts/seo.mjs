@@ -69,7 +69,7 @@ export function pageSeo({
       email: config.supportEmail,
       logo: {
         "@type": "ImageObject",
-        url: new URL("/assets/brand-moon.webp", root).href,
+        url: new URL("/assets/solpally-logo-512.webp", root).href,
         width: 512,
         height: 512,
       },
