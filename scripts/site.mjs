@@ -106,7 +106,7 @@ export function renderer(config, content, characters, legal, imageSources) {
   }
   function getApp(l) {
     const t = content[l];
-    return `<section class="get-app wrap" id="get-app" data-download-state="${config.appStoreUrl ? "live" : "coming-soon"}"><div class="download-panel"><img class="download-art" src="/assets/moonlight.webp" alt="" width="1536" height="660" loading="lazy"><div class="download-copy"><p class="eyebrow">Solpally · iOS / Android</p><h2>${lines(t.getTitle)}</h2><p>${escape(config.appStoreUrl ? t.live : t.reservation.pending)}</p>${config.appStoreUrl ? cta(t, true) : ""}${reservationForm(l)}${config.appStoreUrl ? `<figure class="qr"><img src="/assets/app-store-qr.svg" alt="${escape(t.scan)}" width="152" height="152"><figcaption>${escape(t.scan)}</figcaption></figure>` : ""}</div></div></section>`;
+    return `<section class="get-app wrap" id="get-app" data-download-state="${config.appStoreUrl ? "live" : "coming-soon"}"><div class="download-panel"><img class="download-art" src="/assets/launch-sunlight-640.webp" srcset="/assets/launch-sunlight-640.webp 640w, /assets/launch-sunlight-1254.webp 1254w" sizes="auto, (max-width: 900px) 100vw, (max-width: 1344px) 50vw, 632px" alt="" width="640" height="640" loading="lazy" decoding="async"><div class="download-copy"><p class="eyebrow">Solpally · iOS / Android</p><h2>${lines(t.getTitle)}</h2><p>${escape(config.appStoreUrl ? t.live : t.reservation.pending)}</p>${config.appStoreUrl ? cta(t, true) : ""}${reservationForm(l)}${config.appStoreUrl ? `<figure class="qr"><img src="/assets/app-store-qr.svg" alt="${escape(t.scan)}" width="152" height="152"><figcaption>${escape(t.scan)}</figcaption></figure>` : ""}</div></div></section>`;
   }
   function home(l) {
     const t = content[l],
